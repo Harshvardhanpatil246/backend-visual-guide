@@ -1,0 +1,36 @@
+/* Question bank: Lesson 11. "verified" = the question appears on the interview lists named in src (counted in notes/research/R2-auth-security-ops.md). */
+BK.bank('sessions-vs-tokens', {
+  intro: 'Ranked from 23 backend, API, security and auth interview lists (roadmap.sh, Unstop, HubSpot, Turing, DataCamp, FullStack.Cafe, ClimbTheLadder and others). The first section holds the questions that appear on real lists.',
+  sections: [
+    { title: 'A. Most asked', note: 'Seen on real interview lists. Learn these answers well.', qs: [
+      { type: 'w', tag: 'verified', pri: 'must', step: 5, src: 'roadmap.sh backend; Unstop; HubSpot; Back-End-Developer-Interview-Questions; Turing REST; GfG Node.js; FullStack.Cafe security; Devinterview.io security; ClimbTheLadder JWT (9 of 23 lists)',
+        q: 'What is the difference between session-based and token-based authentication?', a: 'With sessions, the server stores the login state (session id → user) and the client holds only the id, usually in a cookie; every request needs a store lookup, and logout is instant. With tokens, the state is inside a signed token the client sends on every request; any server verifies the signature with no lookup, which scales easily, but a token is hard to revoke before it expires.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 2, src: 'roadmap.sh backend; Unstop; HubSpot; Back-End-Developer-Interview-Questions; Turing REST; GfG Node.js; FullStack.Cafe security; Devinterview.io security; ClimbTheLadder JWT (9 of 23 lists)',
+        q: 'How does session management work?', a: 'After login, the server creates a long random session id, stores it with the user id and an expiry in a session store, and sends it in a Set-Cookie header. The browser sends the cookie with every request; the server looks the id up to find the user. Logout or timeout deletes the entry.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 7, src: 'roadmap.sh backend; Unstop; hackajob; Final Round AI; HubSpot; Turing REST; GfG Microservices (7 of 23 lists)',
+        q: 'How do you secure an API?', a: 'HTTPS everywhere; authenticate every request (session or token); authorize on the server with roles and ownership checks; validate input and use parameterised queries; rate-limit; configure CORS narrowly; keep secrets out of code; log and monitor. Each of these has its own lesson in this module and the next ones.' },
+      { type: 'w', tag: 'verified', pri: 'aware', step: 6, src: 'DataCamp REST; ClimbTheLadder JWT; Second Talent JWT (3 of 23 lists)',
+        q: 'Where should a web app store tokens: localStorage or a cookie?', a: 'In a cookie with HttpOnly (JavaScript cannot read it), Secure (HTTPS only) and SameSite (not sent on most cross-site requests). localStorage can be read by any script on the page, so a single XSS bug leaks the token. Cookies bring the CSRF risk, which SameSite and CSRF tokens handle.' },
+    ]},
+    { title: 'B. Concepts', qs: [
+      { type: 'w', tag: 'core', step: 1, q: 'What does it mean that HTTP is stateless, and why does it matter for login?', a: 'The server keeps no memory between requests. So after login the client must send proof (a session cookie or a token) with every request, or the server cannot tell who is calling.' },
+      { type: 'w', tag: 'core', step: 3, q: 'Sticky sessions vs a shared session store: which is better?', a: 'Sticky sessions pin a user to one server; if it dies, its users are logged out and load can be uneven. A shared store like Redis lets any server handle any request, so it is the usual choice.' },
+      { type: 'w', tag: 'core', step: 4, q: 'Why are tokens called stateless?', a: 'The server stores nothing per login. Everything it needs (user id, expiry) is inside the token, protected by a signature that any server can check with the key.' },
+      { type: 'w', tag: 'core', step: 5, q: 'Why is revoking a token harder than ending a session?', a: 'A session lives in the server store, so deleting it logs the user out at once. A token is checked only by its signature and expiry, so a stolen token keeps working until it expires, unless you add a denylist. That is why access tokens are short-lived.' },
+      { type: 'w', tag: 'core', step: 6, q: 'What do the HttpOnly, Secure and SameSite cookie flags do?', a: 'HttpOnly: JavaScript cannot read the cookie, which helps against XSS. Secure: it is sent only over HTTPS. SameSite: the browser does not send it on most cross-site requests, which gives some protection against CSRF.' },
+    ]},
+    { title: 'C. Scenarios', qs: [
+      { type: 'w', tag: 'new', step: 3, q: 'After you add a second server behind a load balancer, users get logged out at random. Why, and how do you fix it?', a: 'Sessions are kept in each server\'s memory, so a request that lands on the other server finds no session. Move sessions to a shared store such as Redis (or, less ideally, turn on sticky sessions).' },
+      { type: 'w', tag: 'new', step: 5, q: 'You are building an API used by a mobile app and by partner services. Sessions or tokens?', a: 'Tokens: mobile apps and services do not use browser cookies well, and any server can verify a token with no shared store. Keep them short-lived.' },
+      { type: 'w', tag: 'new', step: 5, q: 'A user reports a stolen laptop and must be logged out everywhere right now. Which design makes this easy?', a: 'Sessions: delete all of that user\'s sessions from the store and every request fails at once. With tokens you need short expiry plus a way to revoke them (revoking refresh tokens, or a denylist).' },
+    ]},
+    { title: 'D. MCQ and true/false', qs: [
+      { type: 'mcq', tag: 'mcq', step: 6, q: 'Which cookie flag stops JavaScript from reading the cookie?', opts: ['Secure', 'HttpOnly', 'SameSite', 'Path'], ans: 1, a: 'HttpOnly hides the cookie from document.cookie, so an XSS script cannot read it.' },
+      { type: 'mcq', tag: 'mcq', step: 4, q: 'With token-based auth, how does a server check a request?', opts: ['It looks the token up in a session store', 'It verifies the token\'s signature with a key', 'It asks the client for the password again', 'It decrypts the token with the user\'s password'], ans: 1, a: 'The signature proves the server issued the token and nobody changed it; no lookup is needed.' },
+      { type: 'mcq', tag: 'mcq', step: 3, q: 'Three servers keep sessions in their own memory behind a round-robin load balancer. What happens?', opts: ['It works fine', 'Users look logged out when a request lands on another server', 'Tokens stop working', 'The database locks up'], ans: 1, a: 'Only the server that created the session knows it. Use a shared store or sticky sessions.' },
+      { type: 'tf', tag: 'new', step: 2, q: 'The browser attaches cookies to matching requests automatically.', ans: true, a: 'That is what makes sessions easy, and also what makes CSRF possible.' },
+      { type: 'tf', tag: 'new', step: 4, q: 'A signed token is encrypted, so the client cannot read what is inside.', ans: false, a: 'Signing stops changes, not reading. Anyone can decode the contents, so never put secrets in a token.' },
+      { type: 'tf', tag: 'new', step: 6, q: 'A token in localStorage is safe from XSS.', ans: false, a: 'Any script running on the page can read localStorage, including an injected one.' },
+    ]},
+  ],
+});

@@ -10,7 +10,7 @@ const COURSE = {
     { id: 'api-foundations', title: 'Backend & API Foundations', icon: 'server', blurb: 'What a backend does with a request, and how to design APIs that clients love.', lessons: [
       { n: 1, id: 'backend-request-lifecycle', title: 'What a Backend Is: the Life of a Request', priority: 'must', ready: true, q: 22, keys: 'frontend backend client server middleware router handler mvc layered architecture endpoint api' },
       { n: 2, id: 'http-methods-idempotency', title: 'HTTP Methods, Safe and Idempotent', priority: 'must', ready: true, q: 21, keys: 'get post put patch delete crud idempotency key retry' },
-      { n: 3, id: 'status-codes-errors', title: 'Status Codes and Error Responses', priority: 'must', keys: '200 201 204 400 401 403 404 409 422 429 500 503 problem details error handling' },
+      { n: 3, id: 'status-codes-errors', title: 'Status Codes and Error Responses', priority: 'must', ready: true, q: 22, keys: '200 201 204 400 401 403 404 409 422 429 500 503 problem details error handling' },
       { n: 4, id: 'json-validation', title: 'JSON, Content Types and Input Validation', priority: 'imp', keys: 'serialization content-type accept pydantic schema validation file upload multipart' },
       { n: 5, id: 'rest-principles', title: 'What Makes an API RESTful', priority: 'must', keys: 'rest constraints stateless resources uniform interface hateoas rest vs http' },
       { n: 6, id: 'rest-api-design', title: 'Designing REST Endpoints and Versioning', priority: 'must', keys: 'naming nouns path query params versioning openapi swagger documentation breaking change' },
@@ -20,7 +20,7 @@ const COURSE = {
     ]},
     { id: 'auth-security', title: 'Authentication & Security', icon: 'shield', blurb: 'Who is calling, what they may do, and the attacks every backend must stop.', lessons: [
       { n: 10, id: 'authn-vs-authz', title: 'Authentication vs Authorization', priority: 'must', ready: true, q: 21, keys: 'authn authz password hashing bcrypt salt rbac roles permissions mfa' },
-      { n: 11, id: 'sessions-vs-tokens', title: 'Staying Logged In: Sessions vs Tokens', priority: 'must', keys: 'session cookie token stateless stateful bearer' },
+      { n: 11, id: 'sessions-vs-tokens', title: 'Staying Logged In: Sessions vs Tokens', priority: 'must', ready: true, q: 18, keys: 'session cookie token stateless stateful bearer' },
       { n: 12, id: 'jwt-access-refresh', title: 'JWT, Access Tokens and Refresh Tokens', priority: 'imp', keys: 'json web token header payload signature expiry refresh revoke' },
       { n: 13, id: 'oauth-oidc-sso', title: 'OAuth 2.0, OpenID Connect and SSO', priority: 'imp', keys: 'oauth2 authorization code pkce openid connect single sign on google login' },
       { n: 14, id: 'injection-sqli-xss', title: 'Injection Attacks: SQL Injection and XSS', priority: 'must', keys: 'sql injection prepared statement parameterized xss cross site scripting owasp' },
@@ -29,7 +29,7 @@ const COURSE = {
     { id: 'scaling', title: 'Scaling the Backend', icon: 'layers', blurb: 'Serve more users: scale out, cache hot data and keep the database healthy.', lessons: [
       { n: 16, id: 'scale-out-load-balancing', title: 'Scaling Out: Stateless Servers and Load Balancers', priority: 'must', ready: true, q: 22, keys: 'horizontal vertical scaling load balancer round robin least connections health check sticky session' },
       { n: 17, id: 'caching-cache-aside', title: 'Caching: Serve Hot Reads from Memory', priority: 'must', ready: true, q: 19, keys: 'redis cache aside lazy loading hit miss ttl' },
-      { n: 18, id: 'cache-writes-invalidation', title: 'Stale Caches: Write Strategies, Eviction and Invalidation', priority: 'must', keys: 'write through write back write around lru lfu eviction invalidation stampede' },
+      { n: 18, id: 'cache-writes-invalidation', title: 'Stale Caches: Write Strategies, Eviction and Invalidation', priority: 'must', ready: true, q: 18, keys: 'write through write back write around lru lfu eviction invalidation stampede' },
       { n: 19, id: 'db-connections-n-plus-1', title: 'Connection Pools and the N+1 Query Problem', priority: 'imp', keys: 'connection pool orm n+1 eager loading lazy loading' },
       { n: 20, id: 'scaling-the-database', title: 'Scaling the Database: Replicas and Sharding', priority: 'must', keys: 'read replica replication lag sharding partitioning consistent hashing' },
       { n: 21, id: 'concurrency-locking', title: 'Two Requests, One Row: Optimistic vs Pessimistic Locking', priority: 'imp', keys: 'race condition lost update version column select for update distributed lock' },
