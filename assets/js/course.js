@@ -9,7 +9,7 @@ const COURSE = {
   modules: [
     { id: 'api-foundations', title: 'Backend & API Foundations', icon: 'server', blurb: 'What a backend does with a request, and how to design APIs that clients love.', lessons: [
       { n: 1, id: 'backend-request-lifecycle', title: 'What a Backend Is: the Life of a Request', priority: 'must', ready: true, q: 22, keys: 'frontend backend client server middleware router handler mvc layered architecture endpoint api' },
-      { n: 2, id: 'http-methods-idempotency', title: 'HTTP Methods, Safe and Idempotent', priority: 'must', keys: 'get post put patch delete crud idempotency key retry' },
+      { n: 2, id: 'http-methods-idempotency', title: 'HTTP Methods, Safe and Idempotent', priority: 'must', ready: true, q: 21, keys: 'get post put patch delete crud idempotency key retry' },
       { n: 3, id: 'status-codes-errors', title: 'Status Codes and Error Responses', priority: 'must', keys: '200 201 204 400 401 403 404 409 422 429 500 503 problem details error handling' },
       { n: 4, id: 'json-validation', title: 'JSON, Content Types and Input Validation', priority: 'imp', keys: 'serialization content-type accept pydantic schema validation file upload multipart' },
       { n: 5, id: 'rest-principles', title: 'What Makes an API RESTful', priority: 'must', keys: 'rest constraints stateless resources uniform interface hateoas rest vs http' },
