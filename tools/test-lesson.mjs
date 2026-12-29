@@ -165,7 +165,7 @@ try {
   if (!reached) err('autoplay did not move to the last step');
   await ev(`document.querySelector('[data-play]').click(); 1`);
   // exercises page renders
-  if (existsSync(bankFile)) { await ev(`location.hash = '#/exercises/${id}'; 1`); await sleep(1200); const nq = await ev(`document.querySelectorAll('.q').length`); if (nq !== qCount) err(`exercises page shows ${nq} questions, the bank has ${qCount}`); }
+  if (existsSync(bankFile)) { await ev(`location.hash = '#/exercises/${id}'; 1`); let nq = 0; for (let i = 0; i < 60 && nq !== qCount; i++) { await sleep(250); nq = await ev(`document.querySelectorAll('.q').length`); } if (nq !== qCount) err(`exercises page shows ${nq} questions, the bank has ${qCount}`); }
 } catch (e) { err(e.message); }
 cleanup();
 console.log(`Lesson ${id}: ${L ? L.steps.length : 0} steps, ${qCount} questions`);
