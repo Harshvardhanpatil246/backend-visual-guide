@@ -50,7 +50,7 @@ const COURSE = {
     ]},
     { id: 'data-eng', title: 'Data Engineering', icon: 'db', blurb: 'Move, store and process data at scale: pipelines, warehouses, Spark, Kafka and orchestration.', lessons: [
       { n: 32, id: 'data-pipeline-basics', title: 'Data Pipelines: ETL vs ELT, Batch vs Stream', priority: 'must', ready: true, q: 23, keys: 'etl elt extract transform load batch streaming pipeline' },
-      { n: 33, id: 'warehouse-lake-lakehouse', title: 'Data Warehouse vs Data Lake vs Lakehouse', priority: 'must', keys: 'warehouse lake lakehouse delta iceberg snowflake bigquery s3 medallion' },
+      { n: 33, id: 'warehouse-lake-lakehouse', title: 'Data Warehouse vs Data Lake vs Lakehouse', priority: 'must', ready: true, q: 20, keys: 'warehouse lake lakehouse delta iceberg snowflake bigquery s3 medallion' },
       { n: 34, id: 'facts-dimensions-scd', title: 'Facts, Dimensions, Star Schema and SCD', priority: 'must', keys: 'fact table dimension table star schema snowflake schema slowly changing dimension scd type 2' },
       { n: 35, id: 'file-formats-partitioning', title: 'Row vs Columnar Formats and Partitioning', priority: 'imp', keys: 'parquet avro orc csv json columnar partition pruning bucketing' },
       { n: 36, id: 'spark-how-it-runs', title: 'How Spark Runs a Job', priority: 'must', keys: 'spark driver executor partition lazy evaluation transformation action dag rdd dataframe hadoop mapreduce' },
@@ -62,8 +62,8 @@ const COURSE = {
       { n: 42, id: 'design-a-data-pipeline', title: 'Design Walk-Through: a Data Pipeline', priority: 'must', keys: 'system design data pipeline capstone' },
     ]},
     { id: 'ai-eng', title: 'AI Engineering', icon: 'sparkle', blurb: 'Build reliable features on top of LLMs: APIs, prompts, embeddings, RAG, evaluation and agents.', lessons: [
-      { n: 43, id: 'llm-basics', title: 'What an LLM Does: Tokens, Context Window, Temperature', priority: 'must', keys: 'llm token context window temperature top p next token transformer attention' },
-      { n: 44, id: 'llm-api-backend', title: 'Calling an LLM API from Your Backend', priority: 'must', keys: 'llm api streaming rate limit retry cost latency caching tokens' },
+      { n: 43, id: 'llm-basics', title: 'What an LLM Does: Tokens, Context Window, Temperature', priority: 'must', ready: true, q: 22, keys: 'llm token context window temperature top p next token transformer attention' },
+      { n: 44, id: 'llm-api-backend', title: 'Calling an LLM API from Your Backend', priority: 'must', ready: true, q: 21, keys: 'llm api streaming rate limit retry cost latency caching tokens' },
       { n: 45, id: 'prompting-structured-output', title: 'Prompts and Structured Output', priority: 'must', keys: 'prompt engineering system prompt few shot chain of thought json schema structured output' },
       { n: 46, id: 'embeddings-vector-search', title: 'Embeddings and Vector Search', priority: 'must', keys: 'embedding vector database cosine similarity ann hnsw semantic search' },
       { n: 47, id: 'rag-pipeline', title: 'RAG End to End', priority: 'must', keys: 'retrieval augmented generation chunking retrieval rerank citations' },
