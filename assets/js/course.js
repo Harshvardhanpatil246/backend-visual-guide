@@ -19,7 +19,7 @@ const COURSE = {
       { n: 9, id: 'realtime-webhooks', title: 'Real-Time Updates: Polling, SSE, WebSockets and Webhooks', priority: 'must', keys: 'long polling server sent events websocket webhook push streaming' },
     ]},
     { id: 'auth-security', title: 'Authentication & Security', icon: 'shield', blurb: 'Who is calling, what they may do, and the attacks every backend must stop.', lessons: [
-      { n: 10, id: 'authn-vs-authz', title: 'Authentication vs Authorization', priority: 'must', keys: 'authn authz password hashing bcrypt salt rbac roles permissions mfa' },
+      { n: 10, id: 'authn-vs-authz', title: 'Authentication vs Authorization', priority: 'must', ready: true, q: 21, keys: 'authn authz password hashing bcrypt salt rbac roles permissions mfa' },
       { n: 11, id: 'sessions-vs-tokens', title: 'Staying Logged In: Sessions vs Tokens', priority: 'must', keys: 'session cookie token stateless stateful bearer' },
       { n: 12, id: 'jwt-access-refresh', title: 'JWT, Access Tokens and Refresh Tokens', priority: 'imp', keys: 'json web token header payload signature expiry refresh revoke' },
       { n: 13, id: 'oauth-oidc-sso', title: 'OAuth 2.0, OpenID Connect and SSO', priority: 'imp', keys: 'oauth2 authorization code pkce openid connect single sign on google login' },
