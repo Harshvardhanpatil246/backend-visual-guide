@@ -26,10 +26,9 @@ for (const l of all) {
   let q = 0;
   if (existsSync(join(dir, 'questions.js'))) { try { vm.runInContext(readFileSync(join(dir, 'questions.js'), 'utf8'), c); q = (reg.b?.sections || []).reduce((a, s) => a + (s.qs || []).length, 0); } catch (e) { console.log(`warn ${l.id}: questions.js error ${e.message}`); } }
   const re = new RegExp(`(\\{ n: ${l.n}, id: '${l.id}', title: '(?:[^'\\\\]|\\\\.)*', priority: '\\w+',)(?: ready: \\w+, q: \\d+,)?`);
-  const before = src;
-  src = src.replace(re, `$1 ready: true, q: ${q},`);
-  if (src !== before) { changed++; console.log(`ready ${String(l.n).padStart(2, '0')} ${l.id}: ${reg.l.steps.length} steps, ${q} questions`); }
-  else console.log(`could not find the course.js entry for ${l.id}`);
+  if (!re.test(src)) { console.log(`could not find the course.js entry for ${l.id}`); continue; }
+  src = src.replace(re, `$1 ready: true, q: ${q},`); changed++;
+  console.log(`ready ${String(l.n).padStart(2, '0')} ${l.id}: ${reg.l.steps.length} steps, ${q} questions`);
 }
 writeFileSync(coursePath, src);
 console.log(`${changed} lesson(s) updated`);
