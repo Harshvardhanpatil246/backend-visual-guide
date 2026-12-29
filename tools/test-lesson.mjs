@@ -118,11 +118,11 @@ try {
   await send('Emulation.setDeviceMetricsOverride', { width: +W, height: +H, deviceScaleFactor: 1, mobile: +W < 700 });
   const base = pathToFileURL(join(repo, 'index.html')).href;
   await send('Page.navigate', { url: base });
-  await sleep(700);
+  for (let i = 0; i < 80; i++) { await sleep(250); try { if (await ev(`document.readyState === 'complete' && typeof P !== 'undefined'`)) break; } catch (_) {} }
   await ev(`localStorage.setItem('bk-theme', '"${theme}"'); localStorage.setItem('bk-voice', 'false'); localStorage.setItem('bk-dev', 'true'); localStorage.setItem('bk-rate', '4'); 1`);
   await send('Page.navigate', { url: `${base}#/learn/${id}/1` });
-  await sleep(1800);
-  const nSteps = await ev(`P.l ? P.l.steps.length : 0`);
+  let nSteps = 0;
+  for (let i = 0; i < 80 && !nSteps; i++) { await sleep(250); try { nSteps = await ev(`typeof P !== 'undefined' && P.l ? P.l.steps.length : 0`); } catch (_) {} }
   if (!nSteps) throw new Error('the lesson did not open in the browser');
   if (shotDir) mkdirSync(shotDir, { recursive: true });
   for (let k = 1; k <= nSteps; k++) {
