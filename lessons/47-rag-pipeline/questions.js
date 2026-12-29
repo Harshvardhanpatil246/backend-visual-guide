@@ -1,0 +1,39 @@
+/* Question bank: Lesson 47. "verified" = the question appears on the interview lists named in src (counted in notes/research/R5-ai-eng.md). */
+BK.bank('rag-pipeline', {
+  intro: 'Ranked from 15 AI-engineering interview lists and roadmaps (DataCamp, Aced, Analytics Vidhya, Masai, Scaler, lets-code, dev.to, three GitHub lists, roadmap.sh). RAG is the most asked AI-engineering topic: it appears on all 15.',
+  sections: [
+    { title: 'A. Most asked', note: 'Seen on real interview lists. Learn these answers well.', qs: [
+      { type: 'w', tag: 'verified', pri: 'must', step: 1, src: 'DataCamp AI Eng; DataCamp RAG; DataCamp LLM; DataCamp Agentic; Aced; amitshekhariitbhu; KalyanKS RAG hub; llmgenai; Analytics Vidhya LLM; Analytics Vidhya RAG; Masai; dev.to playbook; Scaler; lets-code; roadmap.sh (15 of 15 lists)',
+        q: 'What is RAG? Walk me through the pipeline.', a: 'Retrieval-augmented generation answers from your own data. Offline: load and clean documents, chunk them with metadata, embed the chunks and store them in a vector DB (plus a keyword index), re-indexing on change. Online: rewrite the question if it is a follow-up, run hybrid search with permission filters for the top k, re-rank to keep the best few, then prompt the model to answer only from those numbered chunks and cite them.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 2, src: 'DataCamp RAG; amitshekhariitbhu; KalyanKS RAG hub; llmgenai; Analytics Vidhya RAG; Masai; dev.to playbook; Scaler; lets-code; roadmap.sh (10 of 15 lists)',
+        q: 'How do you chunk documents? How do you pick chunk size and overlap?', a: 'Split on the document\'s structure (headings, paragraphs, tables) rather than blindly by length. Smaller chunks match precisely but lose context; larger ones keep context but dilute the match and cost tokens. A little overlap keeps sentences on a boundary intact. Store source and page with each chunk, and tune the size on an eval set.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 5, src: 'amitshekhariitbhu; KalyanKS RAG hub; llmgenai; Analytics Vidhya RAG; dev.to playbook; Scaler; lets-code (7 of 15 lists)',
+        q: 'What is re-ranking and why is it used?', a: 'A second stage after retrieval: a cross-encoder reads the question and each candidate chunk together and scores relevance. It is more accurate but slower than vector similarity, so it runs only on the top candidates (say 20) and keeps the best few for the prompt.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 7, src: 'DataCamp AI Eng; DataCamp RAG; Aced; amitshekhariitbhu; llmgenai; dev.to playbook; Scaler (7 of 15 lists)',
+        q: 'Design a chatbot that answers questions over your company\'s documents.', a: 'Two paths. Ingestion: a queue of new and changed documents, workers that parse, chunk, embed and upsert into a vector DB plus keyword index, deleting stale chunks. Query: an API that rewrites follow-ups, runs hybrid search with permission filters, re-ranks, prompts the model to answer only from numbered sources with citations, and streams the reply. Add an eval set, tracing, and cost and latency budgets.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 6, src: 'llmgenai; Masai; Scaler; lets-code (4 of 15 lists)',
+        q: 'How do you make a RAG bot answer only from the retrieved context, and handle questions the documents cannot answer?', a: 'Put the chunks in clearly marked, numbered sources and instruct: answer only from them, cite them, and say you don\'t know if the answer is missing. Check with out-of-scope questions in the eval set, and optionally refuse when retrieval scores are too low.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 4, src: 'DataCamp RAG; amitshekhariitbhu; Analytics Vidhya RAG; dev.to playbook (4 of 15 lists)',
+        q: 'How do you handle follow-up questions in a multi-turn RAG chat?', a: 'Before retrieval, rewrite the follow-up into a standalone question using the chat history ("how long does it take?" becomes "how long does a ShopIn UPI refund take?"). Search with the rewritten question; send recent history plus the retrieved chunks to the model.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 7, src: 'DataCamp RAG; KalyanKS RAG hub; dev.to playbook (3 of 15 lists)',
+        q: 'Models now have huge context windows. Is RAG still needed?', a: 'For a small, fixed set of documents, sending all of it (with prompt caching) can work. RAG still wins for large or frequently changing data, per-user permissions, citations, and cost and latency per question; very long inputs also make models miss details.' },
+    ]},
+    { title: 'B. Concepts', qs: [
+      { type: 'w', tag: 'core', step: 1, q: 'Why not fine-tune the model on your documents instead of RAG?', a: 'Fine-tuning is slow and costly to repeat for every document change, cannot cite sources, and is poor at storing exact facts. RAG updates by re-indexing and can show where each answer came from (lesson 51 compares them).' },
+      { type: 'w', tag: 'core', step: 2, q: 'What metadata do you store with each chunk, and why?', a: 'Source document, page or section, date, tenant and access rights. It is used for filters (permissions, freshness) and for citations.' },
+      { type: 'w', tag: 'core', step: 3, q: 'What happens if you never re-index after documents change?', a: 'The vector DB keeps old chunks, so the bot retrieves and confidently quotes outdated or deleted policies.' },
+      { type: 'w', tag: 'core', step: 4, q: 'Why apply permission filters during retrieval, not after generation?', a: 'If restricted chunks reach the prompt, the model can leak them. Filtering in the search query makes sure the model never sees what the user may not see.' },
+    ]},
+    { title: 'C. Scenarios', qs: [
+      { type: 'w', tag: 'new', step: 3, q: 'The refund policy changed last week, but the bot still quotes the old one. What is wrong?', a: 'The ingestion pipeline did not re-index the updated document or did not delete its old chunks. Trigger re-chunking and re-embedding on every document change and remove stale chunks.' },
+      { type: 'w', tag: 'new', step: 4, q: 'Users ask "and how long does it take?" and the bot retrieves random chunks. Fix?', a: 'Rewrite follow-ups into standalone questions using the chat history before searching.' },
+      { type: 'w', tag: 'new', step: 2, q: 'Answers about fees are wrong because tables were split across chunks. Fix?', a: 'Chunk on document structure so a table (with its header) stays in one chunk, add overlap, and re-test on questions about tables.' },
+    ]},
+    { title: 'D. MCQ and true/false', qs: [
+      { type: 'mcq', tag: 'mcq', step: 5, q: 'In a two-stage retrieval, the re-ranker is usually:', opts: ['a bigger vector index', 'a cross-encoder scoring question + chunk together', 'a keyword filter', 'the LLM itself, always'], ans: 1, a: 'A cross-encoder reads both texts together, which is more accurate but slower, so it runs on a short list.' },
+      { type: 'mcq', tag: 'mcq', step: 2, q: 'Why add overlap between chunks?', opts: ['to save storage', 'so a sentence on a boundary is not cut off from its context', 'to speed up search', 'to remove duplicates'], ans: 1, a: 'Overlap repeats a little text so boundary sentences appear whole in at least one chunk.' },
+      { type: 'tf', tag: 'new', step: 4, q: 'If retrieval misses the right chunk, a better prompt can still produce the right answer from the documents.', ans: false, a: 'The model only sees what was retrieved. A retrieval failure must be fixed in retrieval.' },
+      { type: 'tf', tag: 'new', step: 6, q: 'Citations in a RAG answer help users verify it and help engineers debug wrong answers.', ans: true, a: 'They show which chunk the answer came from, so you can check whether retrieval or generation went wrong.' },
+    ]},
+  ],
+});
