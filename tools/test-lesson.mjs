@@ -120,6 +120,7 @@ try {
   await send('Page.navigate', { url: base });
   for (let i = 0; i < 80; i++) { await sleep(250); try { if (await ev(`document.readyState === 'complete' && typeof P !== 'undefined'`)) break; } catch (_) {} }
   await ev(`localStorage.setItem('bk-theme', '"${theme}"'); localStorage.setItem('bk-voice', 'false'); localStorage.setItem('bk-dev', 'true'); localStorage.setItem('bk-rate', '4'); 1`);
+  await send('Page.navigate', { url: 'about:blank' }); await sleep(300);   // a real reload, so the app starts with the settings above
   await send('Page.navigate', { url: `${base}#/learn/${id}/1` });
   let nSteps = 0;
   for (let i = 0; i < 80 && !nSteps; i++) { await sleep(250); try { nSteps = await ev(`typeof P !== 'undefined' && P.l ? P.l.steps.length : 0`); } catch (_) {} }
