@@ -27,8 +27,8 @@ const COURSE = {
       { n: 15, id: 'csrf-and-cors', title: 'CSRF and CORS', priority: 'imp', keys: 'cross site request forgery samesite cors preflight options origin' },
     ]},
     { id: 'scaling', title: 'Scaling the Backend', icon: 'layers', blurb: 'Serve more users: scale out, cache hot data and keep the database healthy.', lessons: [
-      { n: 16, id: 'scale-out-load-balancing', title: 'Scaling Out: Stateless Servers and Load Balancers', priority: 'must', keys: 'horizontal vertical scaling load balancer round robin least connections health check sticky session' },
-      { n: 17, id: 'caching-cache-aside', title: 'Caching: Serve Hot Reads from Memory', priority: 'must', keys: 'redis cache aside lazy loading hit miss ttl' },
+      { n: 16, id: 'scale-out-load-balancing', title: 'Scaling Out: Stateless Servers and Load Balancers', priority: 'must', ready: true, q: 22, keys: 'horizontal vertical scaling load balancer round robin least connections health check sticky session' },
+      { n: 17, id: 'caching-cache-aside', title: 'Caching: Serve Hot Reads from Memory', priority: 'must', ready: true, q: 19, keys: 'redis cache aside lazy loading hit miss ttl' },
       { n: 18, id: 'cache-writes-invalidation', title: 'Stale Caches: Write Strategies, Eviction and Invalidation', priority: 'must', keys: 'write through write back write around lru lfu eviction invalidation stampede' },
       { n: 19, id: 'db-connections-n-plus-1', title: 'Connection Pools and the N+1 Query Problem', priority: 'imp', keys: 'connection pool orm n+1 eager loading lazy loading' },
       { n: 20, id: 'scaling-the-database', title: 'Scaling the Database: Replicas and Sharding', priority: 'must', keys: 'read replica replication lag sharding partitioning consistent hashing' },
