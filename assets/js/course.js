@@ -13,7 +13,7 @@ const COURSE = {
       { n: 3, id: 'status-codes-errors', title: 'Status Codes and Error Responses', priority: 'must', ready: true, q: 22, keys: '200 201 204 400 401 403 404 409 422 429 500 503 problem details error handling' },
       { n: 4, id: 'json-validation', title: 'JSON, Content Types and Input Validation', priority: 'imp', ready: true, q: 20, keys: 'serialization content-type accept pydantic schema validation file upload multipart' },
       { n: 5, id: 'rest-principles', title: 'What Makes an API RESTful', priority: 'must', ready: true, q: 19, keys: 'rest constraints stateless resources uniform interface hateoas rest vs http' },
-      { n: 6, id: 'rest-api-design', title: 'Designing REST Endpoints and Versioning', priority: 'must', keys: 'naming nouns path query params versioning openapi swagger documentation breaking change' },
+      { n: 6, id: 'rest-api-design', title: 'Designing REST Endpoints and Versioning', priority: 'must', ready: true, q: 24, keys: 'naming nouns path query params versioning openapi swagger documentation breaking change' },
       { n: 7, id: 'pagination-filtering', title: 'Pagination, Filtering and Sorting', priority: 'must', keys: 'offset limit cursor keyset page size sort filter' },
       { n: 8, id: 'api-styles', title: 'REST vs GraphQL vs gRPC vs SOAP', priority: 'must', keys: 'graphql grpc protobuf soap xml over fetching under fetching' },
       { n: 9, id: 'realtime-webhooks', title: 'Real-Time Updates: Polling, SSE, WebSockets and Webhooks', priority: 'must', keys: 'long polling server sent events websocket webhook push streaming' },

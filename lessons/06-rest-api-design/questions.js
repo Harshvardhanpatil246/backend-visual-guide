@@ -1,0 +1,47 @@
+/* Question bank: Lesson 6. "verified" = the question appears on the interview lists named in src (counted in notes/research/R1-web-api.md, re-checked in notes/research/lessons/06-rest-api-design.md). */
+BK.bank('rest-api-design', {
+  intro: 'Ranked from 18 backend and REST interview lists (roadmap.sh, DataCamp, Internshala, Educative, Aced.io, Turing, Simplilearn, Adaface, GUVI and others), with 8 of them re-checked on 2026-12-30. Versioning (11 lists) and documentation (10 lists) lead.',
+  sections: [
+    { title: 'A. Most asked', note: 'Seen on real interview lists. Learn these answers well.', qs: [
+      { type: 'w', tag: 'verified', pri: 'must', step: 3, src: 'roadmap.sh backend; roadmap.sh REST; DataCamp REST; Internshala REST; Educative; Turing; Simplilearn; Adaface; GUVI; DataCamp FastAPI; Back-End-Developer-Interview-Questions (11 of 18 lists)',
+        q: 'How do you version a REST API? What are the trade-offs?', a: 'Version only for breaking changes. URL versioning (`/v1/orders`) is the most common: explicit, easy to test in a browser and easy to route. Header versioning (for example Stripe\'s `Stripe-Version`) keeps URLs clean but is harder to test. Query versioning (`?api-version=…`, used by Azure) is easy to add but clutters URLs.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 5, src: 'roadmap.sh REST; DataCamp REST; Internshala REST; Educative; Turing; Simplilearn; Adaface; GUVI; Final Round AI; DataCamp FastAPI (10 of 18 lists)',
+        q: 'How do you document a REST API?', a: 'With an OpenAPI specification: a JSON or YAML file describing every endpoint, parameter, request and response body, status code and auth method. Tools turn it into interactive docs (Swagger UI) and client code. FastAPI generates it automatically at `/openapi.json` and serves Swagger UI at `/docs`.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 4, src: 'roadmap.sh REST; DataCamp REST; Turing; Simplilearn; Adaface (backward-compatibility questions within the versioning row)',
+        q: 'How do you keep an API backward compatible? How do you move clients from v1 to v2?', a: 'Inside a version, only add: new endpoints and new optional fields; never remove, rename or retype fields. For a breaking change, run v2 alongside v1, mark v1 deprecated (docs, `Deprecation` and `Sunset` headers), announce it with a migration guide, watch how much traffic still uses v1, and retire it only after clients have moved.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 1, src: 'roadmap.sh REST; DataCamp REST; Internshala REST; Aced.io; Turing; Simplilearn; Adaface (7 of 18 lists)',
+        q: 'What are the best practices for naming REST endpoints?', a: 'Use nouns, not verbs: plural collection names (`/orders`), lowercase with hyphens (`/menu-items`), `/` for hierarchy, no file extensions. Let the HTTP method be the verb (`POST /orders`, not `/createOrder`). Keep names consistent across the API.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 2, src: 'roadmap.sh REST; DataCamp REST; Internshala REST; Turing; Simplilearn; DataCamp FastAPI (6 of 18 lists)',
+        q: 'What is the difference between a path parameter and a query parameter?', a: 'A path parameter identifies the resource (`/orders/501`). A query parameter filters, sorts or pages the result and is usually optional with a default (`/orders?status=paid&limit=20`).' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 6, src: 'DataCamp REST; Simplilearn; Adaface; HubSpot; GUVI; Final Round AI (6 of 18 lists)',
+        q: 'Design a REST API for a food-delivery app.', a: 'Resources: restaurants, menu items, orders, users. Endpoints: `GET /v1/restaurants?city=pune`, `GET /v1/restaurants/{id}/menu-items`, `POST /v1/orders`, `GET /v1/orders/{id}`, `PATCH /v1/orders/{id}`, `POST /v1/orders/{id}/cancel`, `GET /v1/users/{id}/orders?status=paid`. Then mention status codes (201, 404, 409, 422), pagination, auth, an idempotency key on order creation, and an OpenAPI doc.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 1, src: 'DataCamp REST; Simplilearn; Aced.io (nesting questions within the naming row)',
+        q: 'How should nested resources be designed?', a: 'Nest one level, and only when the child truly belongs to the parent: `/users/7/orders`. Avoid deep chains like `/users/7/orders/501/items/3`; give the child its own top-level path (`/orders/501/items`) or use a query filter.' },
+      { type: 'w', tag: 'verified', pri: 'aware', step: 5, src: 'roadmap.sh REST; Turing (2 of 18 lists)',
+        q: 'What is the difference between Swagger and OpenAPI?', a: 'OpenAPI is the specification (it was called the Swagger Specification before it was renamed). Swagger is the set of tools built around it: Swagger Editor, Swagger UI and Swagger Codegen.' },
+      { type: 'w', tag: 'verified', pri: 'aware', step: 1, src: 'Turing; Adaface (2 of 18 lists in R1); also Aced.io',
+        q: 'What is the difference between a URI and a URL?', a: 'A URI identifies a resource. A URL is a URI that also says where and how to locate it, such as `https://api.shop.in/v1/orders/501`. In everyday API work the two words are used interchangeably.' },
+    ]},
+    { title: 'B. Concepts', qs: [
+      { type: 'w', tag: 'core', step: 3, q: 'Which API changes are breaking, and which are safe?', a: 'Safe: adding an endpoint, adding an optional request field, adding a response field. Breaking: removing or renaming a field (a rename is a remove plus an add), changing a field\'s type, making a field required, or changing default behaviour.' },
+      { type: 'w', tag: 'core', step: 4, q: 'What do the Deprecation and Sunset headers tell a client?', a: '`Deprecation` (RFC 9745) says the endpoint is, or will be, deprecated from a given date; it keeps working. `Sunset` (RFC 8594) gives the date the endpoint is expected to stop responding. Sunset must not be earlier than Deprecation.' },
+      { type: 'w', tag: 'core', step: 4, q: 'How do you organise API versions in a FastAPI project?', a: 'One `APIRouter` per version with its own prefix (`APIRouter(prefix="/v1")`, `prefix="/v2"`), each including the resource routers, and `app.include_router(...)` for each. Old routes get `deprecated=True`, which marks them in the docs.' },
+      { type: 'w', tag: 'core', step: 1, q: 'When is a verb in a URL acceptable?', a: 'For an action that is not plain create, read, update or delete, such as cancelling or confirming. Real APIs model it as a sub-resource with a POST, for example Stripe\'s `POST /v1/payment_intents/{id}/cancel`.' },
+      { type: 'w', tag: 'core', step: 3, q: 'Why do public APIs need versioning at all?', a: 'You cannot update your clients: old mobile app versions and partner integrations keep calling the API for months. Versioning lets you make breaking changes for new clients while old ones keep working.' },
+    ]},
+    { title: 'C. Scenarios', qs: [
+      { type: 'w', tag: 'new', step: 3, q: 'You want to rename `total` to `amount` in the order response. How do you ship it without breaking old apps?', a: 'Inside v1, add `amount` and keep sending `total` (adding is safe). Remove `total` only in a new version (v2), and keep v1 running until old clients have moved.' },
+      { type: 'w', tag: 'new', step: 1, q: 'Redesign `GET /api/getAllOrdersOfUser?id=7`.', a: '`GET /v1/users/7/orders`: a plural noun, the user ID in the path, the method as the verb, and a version prefix.' },
+      { type: 'w', tag: 'new', step: 2, q: 'The app must show only paid orders, newest first. Path or query parameters?', a: 'Query parameters, because they filter and sort a collection: `GET /v1/orders?status=paid&sort=-created_at`. The path stays `/orders`.' },
+      { type: 'w', tag: 'new', step: 4, q: 'The mobile team says v1 must keep working for a year, but you need a breaking change now. What do you do?', a: 'Release v2 next to v1. Mark v1 deprecated, send `Deprecation` and `Sunset` headers with a date a year away, publish a migration guide, and track v1 traffic. Remove v1 after the sunset date when its traffic is near zero.' },
+    ]},
+    { title: 'D. MCQ and true/false', qs: [
+      { type: 'mcq', tag: 'mcq', step: 3, q: 'Which change is breaking?', opts: ['Adding a new endpoint', 'Adding an optional request field', 'Renaming a response field', 'Adding a new response field'], ans: 2, a: 'A rename removes the old name, so clients reading it break.' },
+      { type: 'mcq', tag: 'mcq', step: 1, q: 'The best URL to read one order is:', opts: ['GET /getOrder?id=501', 'GET /order/501/get', 'GET /orders/501', 'POST /orders/read/501'], ans: 2, a: 'A plural noun plus the ID in the path; the method is the verb.' },
+      { type: 'mcq', tag: 'mcq', step: 5, q: 'By default, FastAPI serves Swagger UI at:', opts: ['/swagger', '/docs', '/openapi', '/api-docs'], ans: 1, a: 'Swagger UI at `/docs`, ReDoc at `/redoc`, the schema at `/openapi.json`.' },
+      { type: 'tf', tag: 'new', step: 3, q: 'Adding a new optional field to a response requires a new major version.', ans: false, a: 'Adding is backward compatible. New versions are for breaking changes.' },
+      { type: 'tf', tag: 'new', step: 5, q: 'Swagger and OpenAPI are two competing specifications.', ans: false, a: 'OpenAPI is the specification; Swagger is a set of tools for it.' },
+      { type: 'tf', tag: 'new', step: 4, q: 'The Sunset header gives the date an endpoint is expected to stop responding.', ans: true, a: 'RFC 8594. The Deprecation header (RFC 9745) is the earlier warning.' },
+    ]},
+  ],
+});
