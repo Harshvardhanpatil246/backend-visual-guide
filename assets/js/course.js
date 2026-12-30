@@ -40,7 +40,7 @@ const COURSE = {
       { n: 24, id: 'monolith-vs-microservices', title: 'Monolith vs Microservices, API Gateway and Service Discovery', priority: 'must', ready: true, q: 23, keys: 'microservices monolith api gateway service discovery' },
       { n: 25, id: 'timeouts-retries-circuit-breaker', title: 'When Calls Fail: Timeouts, Retries and Circuit Breakers', priority: 'must', ready: true, q: 23, keys: 'timeout retry exponential backoff jitter circuit breaker graceful degradation' },
       { n: 26, id: 'rate-limiting', title: 'Rate Limiting (and Designing a Rate Limiter)', priority: 'must', ready: true, q: 22, keys: 'token bucket leaky bucket fixed window sliding window 429 throttling' },
-      { n: 27, id: 'design-url-shortener', title: 'Design Walk-Through: a URL Shortener', priority: 'must', keys: 'system design tinyurl base62 hash redirect 301 302 estimation' },
+      { n: 27, id: 'design-url-shortener', title: 'Design Walk-Through: a URL Shortener', priority: 'must', ready: true, q: 19, keys: 'system design tinyurl base62 hash redirect 301 302 estimation' },
     ]},
     { id: 'production', title: 'Production Readiness', icon: 'terminal', blurb: 'See what your service is doing, test it, and ship it safely.', lessons: [
       { n: 28, id: 'observability', title: 'Observability: Logs, Metrics, Traces and Health Checks', priority: 'must', keys: 'logging monitoring metrics tracing correlation id health check alert sli slo' },

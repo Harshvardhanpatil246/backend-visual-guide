@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 36 live, 0 built and waiting for review, 15 not started.
+Status on 2026-12-30: 37 live, 0 built and waiting for review, 14 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ Status on 2026-12-30: 36 live, 0 built and waiting for review, 15 not started.
 | 24 | Monolith vs Microservices, API Gateway and Service Discovery | must | R3 L9 + L10 | | ✅ Live (23 questions) |
 | 25 | When Calls Fail: Timeouts, Retries and Circuit Breakers | must | R2 L8 | | ✅ Live (23 questions) |
 | 26 | Rate Limiting (and Designing a Rate Limiter) | must | R2 L7 + R3 L12 | | ✅ Live (22 questions) |
-| 27 | Design Walk-Through: a URL Shortener | must | R3 L11 | | ⬜ Not started |
+| 27 | Design Walk-Through: a URL Shortener | must | R3 L11 | | ✅ Live (19 questions) |
 | **5** | **Production Readiness** | | | | |
 | 28 | Observability: Logs, Metrics, Traces and Health Checks | must | R2 L9 | | ⬜ Not started |
 | 29 | Testing Backends: Unit, Integration and End-to-End | must | R2 L10 | | ⬜ Not started |
