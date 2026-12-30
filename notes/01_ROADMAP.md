@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 38 live, 0 built and waiting for review, 13 not started.
+Status on 2026-12-30: 39 live, 0 built and waiting for review, 12 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -49,7 +49,7 @@ Status on 2026-12-30: 38 live, 0 built and waiting for review, 13 not started.
 | 27 | Design Walk-Through: a URL Shortener | must | R3 L11 | | ✅ Live (19 questions) |
 | **5** | **Production Readiness** | | | | |
 | 28 | Observability: Logs, Metrics, Traces and Health Checks | must | R2 L9 | | ✅ Live (24 questions) |
-| 29 | Testing Backends: Unit, Integration and End-to-End | must | R2 L10 | | ⬜ Not started |
+| 29 | Testing Backends: Unit, Integration and End-to-End | must | R2 L10 | | ✅ Live (22 questions) |
 | 30 | Config, Secrets and Docker Containers | must | R2 L11 (part 1) | | ⬜ Not started |
 | 31 | CI/CD and Safe Deployments | must | R2 L11 (part 2) | K8s one step | ⬜ Not started |
 | **6** | **Data Engineering** | | | | |

@@ -44,7 +44,7 @@ const COURSE = {
     ]},
     { id: 'production', title: 'Production Readiness', icon: 'terminal', blurb: 'See what your service is doing, test it, and ship it safely.', lessons: [
       { n: 28, id: 'observability', title: 'Observability: Logs, Metrics, Traces and Health Checks', priority: 'must', ready: true, q: 24, keys: 'logging monitoring metrics tracing correlation id health check alert sli slo' },
-      { n: 29, id: 'testing-backends', title: 'Testing Backends: Unit, Integration and End-to-End', priority: 'must', keys: 'unit test integration test e2e mock test pyramid' },
+      { n: 29, id: 'testing-backends', title: 'Testing Backends: Unit, Integration and End-to-End', priority: 'must', ready: true, q: 22, keys: 'unit test integration test e2e mock test pyramid' },
       { n: 30, id: 'config-and-containers', title: 'Config, Secrets and Docker Containers', priority: 'must', keys: 'environment variables twelve factor secrets docker image container dockerfile' },
       { n: 31, id: 'cicd-deployments', title: 'CI/CD and Safe Deployments', priority: 'must', keys: 'continuous integration delivery deployment pipeline blue green canary rollback kubernetes' },
     ]},
