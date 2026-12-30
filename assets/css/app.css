@@ -249,7 +249,7 @@ code { font-family: var(--mono); font-size: .88em; padding: 1px 5px; border-radi
 .card-head { fill: var(--l); }
 .card-title { fill: var(--fi); font-size: 13.5px; font-weight: 800; }
 .card-ico { color: var(--fi); }
-.card-line { fill: var(--pill-ink); font-size: 13px; }
+.card-line { fill: var(--pill-ink); font-size: 13px; white-space: pre; }
 .card-line.is-mono { font-family: var(--mono); font-size: 12.5px; }
 .card-body.is-paper ~ .card-line { fill: #2d241e; }
 .cloud-body { fill: var(--pill); stroke: var(--pill-line); stroke-width: 1.4; }

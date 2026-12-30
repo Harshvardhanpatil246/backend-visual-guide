@@ -112,7 +112,7 @@
           'Control it in code: set **max_tokens**, record `usage` per user and per feature, and give each user or feature a daily budget that stops or downgrades heavy use.',
         ],
         blocks: [
-          { type: 'formula', text: 'cost = input tokens × input price + output tokens × output price', note: 'Claude Sonnet 5.6 (Dec 2026 list): $2 per million input, $10 per million output → 2,000 in + 300 out ≈ $0.007 per message.' },
+          { type: 'formula', text: 'cost = input tokens × input price + output tokens × output price', note: 'Example prices (they change: check the provider page): $2 per million input, $10 per million output → 2,000 in + 300 out = $0.004 + $0.003 = $0.007 per message.' },
           { type: 'callout', tone: 'warning', text: 'A lakh messages a day at $0.007 is about $700 a day. Tokens add up fast.' },
         ],
         scene: { ents: { rate: null, tg5: null,

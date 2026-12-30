@@ -595,7 +595,7 @@
   }
   // size the rounded rect behind each pill's text
   function fitPills(root, tight) {
-    root.querySelectorAll('.pill, .packet').forEach(p => {
+    [...(root.matches && root.matches('.pill, .packet') ? [root] : []), ...root.querySelectorAll('.pill, .packet')].forEach(p => {
       const rect = p.querySelector(':scope > rect'); if (!rect) return;
       const texts = p.querySelectorAll(':scope > text'); if (!texts.length) return;
       let w = 0, h = 0;
