@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 39 live, 0 built and waiting for review, 12 not started.
+Status on 2026-12-30: 40 live, 0 built and waiting for review, 11 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Status on 2026-12-30: 39 live, 0 built and waiting for review, 12 not started.
 | **5** | **Production Readiness** | | | | |
 | 28 | Observability: Logs, Metrics, Traces and Health Checks | must | R2 L9 | | ✅ Live (24 questions) |
 | 29 | Testing Backends: Unit, Integration and End-to-End | must | R2 L10 | | ✅ Live (22 questions) |
-| 30 | Config, Secrets and Docker Containers | must | R2 L11 (part 1) | | ⬜ Not started |
+| 30 | Config, Secrets and Docker Containers | must | R2 L11 (part 1) | | ✅ Live (24 questions) |
 | 31 | CI/CD and Safe Deployments | must | R2 L11 (part 2) | K8s one step | ⬜ Not started |
 | **6** | **Data Engineering** | | | | |
 | 32 | Data Pipelines: ETL vs ELT, Batch vs Stream | must | R4 L1 | | ✅ Live (23 questions) |
