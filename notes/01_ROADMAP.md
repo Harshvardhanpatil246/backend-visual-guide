@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 45 live, 0 built and waiting for review, 6 not started.
+Status on 2026-12-30: 46 live, 0 built and waiting for review, 5 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -62,7 +62,7 @@ Status on 2026-12-30: 45 live, 0 built and waiting for review, 6 not started.
 | 38 | Kafka: Topics, Partitions, Offsets and Consumer Groups | must | R4 L7 | | ✅ Live (25 questions) |
 | 39 | Orchestration with Airflow: DAGs, Retries and Backfills | must | R4 L8 | | ✅ Live (25 questions) |
 | 40 | Incremental Loads, CDC and Idempotent Re-Runs | must | R4 L9 | | ✅ Live (24 questions) |
-| 41 | Data Quality Checks and Schema Evolution | must | R4 L10 | | ⬜ Not started |
+| 41 | Data Quality Checks and Schema Evolution | must | R4 L10 | | ✅ Live (22 questions) |
 | 42 | Design Walk-Through: a Data Pipeline | must | R4 L11 | | ⬜ Not started |
 | **7** | **AI Engineering** | | | | |
 | 43 | What an LLM Does: Tokens, Context Window, Temperature | must | R5 L1 | | ✅ Live (22 questions) |
