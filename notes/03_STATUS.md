@@ -12,3 +12,6 @@ Builders by domain (same 5 agents, brief in `02_BUILD_BRIEF.md`): A = 06–09, B
 - 48 of 51 lessons built and reviewed. GitHub has 01–42 + 43–47 (last pushed commit e1deae9, lesson 42).
 - Lesson 48 is committed **locally only**: the learner paused pushing while working on another GitHub account. Push only when they say so.
 - Not started: 49 tool-calling-agents, 50 guardrails-prompt-injection, 51 rag-finetuning-serving (builder E). Start only when the learner says.
+
+## Status, 2026-12-30 (late night): COURSE COMPLETE
+- All 51 lessons built, researched (notes/research/lessons/), reviewed and live on GitHub Pages.
