@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 42 live, 0 built and waiting for review, 9 not started.
+Status on 2026-12-30: 43 live, 0 built and waiting for review, 8 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Status on 2026-12-30: 42 live, 0 built and waiting for review, 9 not started.
 | 35 | Row vs Columnar Formats and Partitioning | imp | R4 L4 | | ✅ Live (18 questions) |
 | 36 | How Spark Runs a Job | must | R4 L5 | Hadoop one step | ✅ Live (19 questions) |
 | 37 | Spark Shuffle and Data Skew | must | R4 L6 | | ✅ Live (24 questions) |
-| 38 | Kafka: Topics, Partitions, Offsets and Consumer Groups | must | R4 L7 | | ⬜ Not started |
+| 38 | Kafka: Topics, Partitions, Offsets and Consumer Groups | must | R4 L7 | | ✅ Live (25 questions) |
 | 39 | Orchestration with Airflow: DAGs, Retries and Backfills | must | R4 L8 | | ⬜ Not started |
 | 40 | Incremental Loads, CDC and Idempotent Re-Runs | must | R4 L9 | | ⬜ Not started |
 | 41 | Data Quality Checks and Schema Evolution | must | R4 L10 | | ⬜ Not started |
