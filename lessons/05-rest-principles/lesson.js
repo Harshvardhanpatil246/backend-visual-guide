@@ -109,12 +109,12 @@
       {
         short: 'Stateless', kind: 'concept', title: 'Stateless: every request stands alone',
         body: [
-          '**Stateless** means the server keeps no memory of the client between requests. Each request carries everything needed to handle it: who you are (a token), which resource, which page.',
+          '**Stateless** means the server keeps no memory of the client between requests. Each request carries everything needed: who you are (a token), which resource, which page.',
           'The server does not remember "Asha logged in" or "she is on page 2". Data still lives in the database; only the conversation with one client is not kept.',
         ],
         blocks: [
           { type: 'compare', left: { title: 'Stateful (avoid)', items: ['Server remembers you', 'Same server every time', 'Restart logs you out'] }, right: { title: 'Stateless (REST)', items: ['Token in every request', 'Any server can answer', 'Restart loses nothing'] } },
-          { type: 'code', lang: 'python', caption: 'FastAPI: the user comes from the token on every request, the page from the URL.', lines: [
+          { type: 'code', lang: 'python', caption: 'FastAPI: the user comes from the token, every time.', lines: [
             '@app.get("/orders")',
             'async def my_orders(page: int = 1,',
             '        user=Depends(current_user)):',

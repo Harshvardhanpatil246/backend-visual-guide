@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 20 live, 6 built and waiting for review, 25 not started.
+Status on 2026-12-30: 26 live, 0 built and waiting for review, 25 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ Status on 2026-12-30: 20 live, 6 built and waiting for review, 25 not started.
 | 02 | HTTP Methods, Safe and Idempotent | must | R1 L2 | owns idempotency keys | ✅ Live (21 questions) |
 | 03 | Status Codes and Error Responses | must | R1 L3 | | ✅ Live (22 questions) |
 | 04 | JSON, Content Types and Input Validation | imp | R1 L4 | | ✅ Live (20 questions) |
-| 05 | What Makes an API RESTful | must | R1 L5 | owns statelessness | 🟡 Built, review pending |
+| 05 | What Makes an API RESTful | must | R1 L5 | owns statelessness | ✅ Live (19 questions) |
 | 06 | Designing REST Endpoints and Versioning | must | R1 L6 | | ⬜ Not started |
 | 07 | Pagination, Filtering and Sorting | must | R1 L7 | | ⬜ Not started |
 | 08 | REST vs GraphQL vs gRPC vs SOAP | must | R1 L8 | | ⬜ Not started |
@@ -31,7 +31,7 @@ Status on 2026-12-30: 20 live, 6 built and waiting for review, 25 not started.
 | 11 | Staying Logged In: Sessions vs Tokens | must | R2 L2 | | ✅ Live (18 questions) |
 | 12 | JWT, Access Tokens and Refresh Tokens | imp | R2 L3 | JWT is signed, not encrypted | ✅ Live (20 questions) |
 | 13 | OAuth 2.0, OpenID Connect and SSO | imp | R2 L4 | | ✅ Live (21 questions) |
-| 14 | Injection Attacks: SQL Injection and XSS | must | R2 L5 | | 🟡 Built, review pending |
+| 14 | Injection Attacks: SQL Injection and XSS | must | R2 L5 | | ✅ Live (19 questions) |
 | 15 | CSRF and CORS | imp | R2 L6 | | ⬜ Not started |
 | **3** | **Scaling the Backend** | | | | |
 | 16 | Scaling Out: Stateless Servers and Load Balancers | must | R3 L1 | | ✅ Live (22 questions) |
@@ -39,7 +39,7 @@ Status on 2026-12-30: 20 live, 6 built and waiting for review, 25 not started.
 | 18 | Stale Caches: Write Strategies, Eviction and Invalidation | must | R3 L3 | | ✅ Live (18 questions) |
 | 19 | Connection Pools and the N+1 Query Problem | imp | R3 L4 | | ✅ Live (18 questions) |
 | 20 | Scaling the Database: Replicas and Sharding | must | R3 L5 | CAP links to DBMS | ✅ Live (19 questions) |
-| 21 | Optimistic vs Pessimistic Locking | imp | R3 L6 | | 🟡 Built, review pending |
+| 21 | Optimistic vs Pessimistic Locking | imp | R3 L6 | | ✅ Live (19 questions) |
 | **4** | **Async & Distributed Systems** | | | | |
 | 22 | Message Queues and Background Workers | must | R3 L7 + R1 L9 (202) | | ⬜ Not started |
 | 23 | At-Least-Once Delivery, Idempotent Consumers and DLQs | imp | R3 L8 | | ⬜ Not started |
@@ -56,8 +56,8 @@ Status on 2026-12-30: 20 live, 6 built and waiting for review, 25 not started.
 | 32 | Data Pipelines: ETL vs ELT, Batch vs Stream | must | R4 L1 | | ✅ Live (23 questions) |
 | 33 | Data Warehouse vs Data Lake vs Lakehouse | must | R4 L2 | | ✅ Live (20 questions) |
 | 34 | Facts, Dimensions, Star Schema and SCD | must | R4 L3 | | ✅ Live (20 questions) |
-| 35 | Row vs Columnar Formats and Partitioning | imp | R4 L4 | | 🟡 Built, review pending |
-| 36 | How Spark Runs a Job | must | R4 L5 | Hadoop one step | 🟡 Built, review pending |
+| 35 | Row vs Columnar Formats and Partitioning | imp | R4 L4 | | ✅ Live (18 questions) |
+| 36 | How Spark Runs a Job | must | R4 L5 | Hadoop one step | ✅ Live (19 questions) |
 | 37 | Spark Shuffle and Data Skew | must | R4 L6 | | ⬜ Not started |
 | 38 | Kafka: Topics, Partitions, Offsets and Consumer Groups | must | R4 L7 | | ⬜ Not started |
 | 39 | Orchestration with Airflow: DAGs, Retries and Backfills | must | R4 L8 | | ⬜ Not started |
@@ -69,7 +69,7 @@ Status on 2026-12-30: 20 live, 6 built and waiting for review, 25 not started.
 | 44 | Calling an LLM API from Your Backend | must | R5 L2 | | ✅ Live (21 questions) |
 | 45 | Prompts and Structured Output | must | R5 L3 | | ✅ Live (20 questions) |
 | 46 | Embeddings and Vector Search | must | R5 L4 | | ✅ Live (19 questions) |
-| 47 | RAG End to End | must | R5 L5 | | 🟡 Built, review pending |
+| 47 | RAG End to End | must | R5 L5 | | ✅ Live (18 questions) |
 | 48 | Hallucinations and Evaluating LLM Apps | must | R5 L6 | | ⬜ Not started |
 | 49 | Tool Calling, Agents and MCP | must | R5 L7 | | ⬜ Not started |
 | 50 | Guardrails and Prompt Injection | must | R5 L8 | | ⬜ Not started |

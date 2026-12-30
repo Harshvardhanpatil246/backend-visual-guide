@@ -110,7 +110,7 @@
           { type: 'callout', tone: 'warning', text: '`collect()` pulls every row into the driver. On big data it can crash the driver; write the result out instead.' },
         ],
         scene: { ents: { tp: null, driver: { state: 'hl' }, cm: { state: 'dim' },
-            plan: { type: 'card', pos: [-130, -10], title: 'Driver plan (lazy)', icon: 'list', color: 'purple', lines: ['1 read clicks', '2 filter city = Pune', '3 select amount', '4 count()  → run now'] } },
+            plan: { type: 'card', pos: [-115, 15], title: 'Driver plan (lazy)', icon: 'list', color: 'purple', lines: ['1 read clicks', '2 filter city = Pune', '3 select amount', '4 count() → run now'] } },
           flows: [
             { path: ['plan', 'driver'], kind: 'event', count: 3, gap: 0.6, labels: ['filter', 'select', 'count()'], every: 7 },
             ...RUN(3.2).map(f => ({ ...f, every: 7 }))] },
@@ -126,7 +126,7 @@
           { type: 'callout', tone: 'note', title: 'Catalyst', text: 'For DataFrames and SQL, the Catalyst optimizer rewrites the plan first, for example pushing filters down and dropping unused columns.' },
         ],
         scene: { ents: { cm: { state: 'dim' },
-            plan: { title: 'count() → job 1', icon: 'layers', color: 'accent', lines: ['stage 1: read + filter, 3 tasks', 'stage 2: starts after a shuffle', 'lineage: how each P was built'] },
+            plan: { title: 'count() → job 1', icon: 'layers', color: 'accent', lines: ['stage 1: 3 tasks', 'stage 2: after shuffle', 'lineage: each P recipe'] },
             e2: { state: 'off' }, p2: { state: 'off' }, t2: { state: 'off' },
             lost: { type: 'tag', of: 't2', text: 'executor lost', dx: 0, dy: -50, tone: 'bad' },
             redo: { type: 'tag', of: 't3', text: 'recompute P2', dx: 0, dy: -50, tone: 'good' } },
