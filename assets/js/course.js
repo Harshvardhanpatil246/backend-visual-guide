@@ -16,7 +16,7 @@ const COURSE = {
       { n: 6, id: 'rest-api-design', title: 'Designing REST Endpoints and Versioning', priority: 'must', ready: true, q: 24, keys: 'naming nouns path query params versioning openapi swagger documentation breaking change' },
       { n: 7, id: 'pagination-filtering', title: 'Pagination, Filtering and Sorting', priority: 'must', ready: true, q: 21, keys: 'offset limit cursor keyset page size sort filter' },
       { n: 8, id: 'api-styles', title: 'REST vs GraphQL vs gRPC vs SOAP', priority: 'must', ready: true, q: 22, keys: 'graphql grpc protobuf soap xml over fetching under fetching' },
-      { n: 9, id: 'realtime-webhooks', title: 'Real-Time Updates: Polling, SSE, WebSockets and Webhooks', priority: 'must', keys: 'long polling server sent events websocket webhook push streaming' },
+      { n: 9, id: 'realtime-webhooks', title: 'Real-Time Updates: Polling, SSE, WebSockets and Webhooks', priority: 'must', ready: true, q: 22, keys: 'long polling server sent events websocket webhook push streaming' },
     ]},
     { id: 'auth-security', title: 'Authentication & Security', icon: 'shield', blurb: 'Who is calling, what they may do, and the attacks every backend must stop.', lessons: [
       { n: 10, id: 'authn-vs-authz', title: 'Authentication vs Authorization', priority: 'must', ready: true, q: 21, keys: 'authn authz password hashing bcrypt salt rbac roles permissions mfa' },
