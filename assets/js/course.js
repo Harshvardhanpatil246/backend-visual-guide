@@ -46,7 +46,7 @@ const COURSE = {
       { n: 28, id: 'observability', title: 'Observability: Logs, Metrics, Traces and Health Checks', priority: 'must', ready: true, q: 24, keys: 'logging monitoring metrics tracing correlation id health check alert sli slo' },
       { n: 29, id: 'testing-backends', title: 'Testing Backends: Unit, Integration and End-to-End', priority: 'must', ready: true, q: 22, keys: 'unit test integration test e2e mock test pyramid' },
       { n: 30, id: 'config-and-containers', title: 'Config, Secrets and Docker Containers', priority: 'must', ready: true, q: 24, keys: 'environment variables twelve factor secrets docker image container dockerfile' },
-      { n: 31, id: 'cicd-deployments', title: 'CI/CD and Safe Deployments', priority: 'must', keys: 'continuous integration delivery deployment pipeline blue green canary rollback kubernetes' },
+      { n: 31, id: 'cicd-deployments', title: 'CI/CD and Safe Deployments', priority: 'must', ready: true, q: 23, keys: 'continuous integration delivery deployment pipeline blue green canary rollback kubernetes' },
     ]},
     { id: 'data-eng', title: 'Data Engineering', icon: 'db', blurb: 'Move, store and process data at scale: pipelines, warehouses, Spark, Kafka and orchestration.', lessons: [
       { n: 32, id: 'data-pipeline-basics', title: 'Data Pipelines: ETL vs ELT, Batch vs Stream', priority: 'must', ready: true, q: 23, keys: 'etl elt extract transform load batch streaming pipeline' },
