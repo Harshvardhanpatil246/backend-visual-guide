@@ -1,0 +1,43 @@
+/* Question bank: Lesson 26. "verified" = the question appears on the interview lists named in src (counts from notes/research/R3-scale-design.md and R2-auth-security-ops.md, re-checked in notes/research/lessons/26-rate-limiting.md). */
+BK.bank('rate-limiting', {
+  intro: 'Ranked from 24 system design lists (R3) and 23 backend/security lists (R2), re-checked on roadmap.sh system design, DataCamp REST and GeeksforGeeks. "Design a rate limiter" is asked on 17 of 24 system design lists.',
+  sections: [
+    { title: 'A. Most asked', note: 'Seen on real interview lists. Learn these answers well.', qs: [
+      { type: 'w', tag: 'verified', pri: 'must', step: 6, src: 'roadmap.sh system design; DataCamp system design; GfG problems; Internshala; NareshIT; roadmap.sh backend; Coursera; GfG HLD; Hirist; Educative; Final Round AI; Unstop and 5 more (17 of 24 lists)',
+        q: 'How would you design a rate limiter?', a: 'Decide the key (user, API key or IP) and the limit; run the check in the gateway or middleware before real work; pick an algorithm, usually a token bucket (bursts plus a steady average) or a sliding window counter; keep the counters in Redis so all servers share them, updated atomically (INCR + EXPIRE in a transaction, or Lua); return 429 with Retry-After; fail open if the store is down.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 1, src: 'roadmap.sh backend; Unstop; hackajob; Final Round AI; Turing REST; DataCamp REST (6 of 23 backend lists; plus 17 of 24 system design lists)',
+        q: 'What is rate limiting, and why is it important?', a: 'Capping how many requests a client may make in a time window and rejecting the extras. It protects the service from abuse (brute-force logins, scraping, accidental loops), keeps capacity fair between clients, and controls cost.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 5, src: 'roadmap.sh system design; GfG system design; R2 rate-limiting lists (algorithms asked inside the 17 + 6 rate-limiter questions)',
+        q: 'Compare the rate-limiting algorithms: fixed window, sliding window, token bucket, leaky bucket.', a: 'Fixed window: one counter per window, simple, but allows about 2× the limit across a window edge. Sliding window: counts the last N seconds, either exactly with a timestamp log (memory) or approximately with a weighted counter. Token bucket: tokens refill at rate r up to size b, so bursts up to b are allowed with average r. Leaky bucket: a queue drained at a constant rate, smooth output but added delay.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 2, src: 'DataCamp REST; roadmap.sh system design; MDN 429',
+        q: 'What do you return when a client is rate limited?', a: '429 Too Many Requests, usually with Retry-After (seconds or a date) telling the client when to try again, and often headers such as X-RateLimit-Limit and X-RateLimit-Remaining. A clear error body helps the client fix its behaviour.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 6, src: 'DataCamp REST; roadmap.sh system design',
+        q: 'How do you rate limit when the API runs on many servers?', a: 'Counters in each server\'s memory let a client through once per server, because the load balancer spreads its requests. Keep the counters in a shared store such as Redis and update them atomically (INCR + EXPIRE together, or a Lua script) so every server sees the same count.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 2, src: 'roadmap.sh system design (middleware + Redis); R2 L7 lists',
+        q: 'Where should rate limiting be implemented?', a: 'As early as possible: in the API gateway or reverse proxy (Kong, NGINX, a cloud gateway) or in the app\'s middleware, before any expensive work. Login endpoints often get an extra, stricter limit.' },
+      { type: 'w', tag: 'verified', pri: 'aware', step: 2, src: 'DataCamp REST',
+        q: 'How would you give different limits to free and paid users?', a: 'Key the counter by user or API key, look up the user\'s tier, and compare against that tier\'s limit (for example 100 per hour for free, 1,000 for pro). Return the tier\'s limit and remaining count in the headers.' },
+    ]},
+    { title: 'B. Concepts', qs: [
+      { type: 'w', tag: 'core', step: 3, q: 'Why can a fixed window let through twice the limit?', a: 'The counter resets at each boundary, so a client can use the full limit at the end of one window and again at the start of the next: 2× the limit within a few seconds.' },
+      { type: 'w', tag: 'core', step: 3, q: 'How does a sliding window counter estimate the rate?', a: 'It keeps the previous and current window counts and computes previous × (share of the previous window still inside the last 60 seconds) + current. For example 42 × 0.75 + 18 = 49.5. It needs only two numbers per key.' },
+      { type: 'w', tag: 'core', step: 4, q: 'What do the two token bucket parameters mean?', a: 'Capacity is the largest burst allowed at once; refill rate is the long-run average rate. A client that has been quiet can burst up to the capacity, then is held to the refill rate.' },
+      { type: 'w', tag: 'core', step: 6, q: 'Fail open or fail closed when the rate-limit store is down?', a: 'Most APIs fail open: let requests through so a Redis outage does not take the whole API down. Fail closed only where abuse is worse than an outage, such as a login or payment endpoint under attack.' },
+      { type: 'w', tag: 'core', step: 6, q: 'Why must INCR and EXPIRE be sent together?', a: 'If the server crashes between them, the key never expires and the client stays blocked (or the key leaks). A transaction (MULTI/EXEC, a Redis pipeline) or a Lua script runs both as one step.' },
+      { type: 'w', tag: 'core', step: 1, q: 'Should you rate limit by IP address or by user?', a: 'By user or API key when the caller is logged in, because many users can share one IP (an office or mobile network) and one attacker can use many IPs. Use IP for anonymous endpoints such as login and signup.' },
+    ]},
+    { title: 'C. Scenarios', qs: [
+      { type: 'w', tag: 'new', step: 1, q: 'Someone is trying thousands of passwords per minute on your login endpoint. What do you add?', a: 'A strict rate limit on login per IP and per account (for example a few attempts per minute), returning 429 with Retry-After, plus account lockout or CAPTCHA after repeated failures.' },
+      { type: 'w', tag: 'new', step: 6, q: 'Your limit is 100 requests per minute per user, but users get about 300 through. You run 3 servers. Why?', a: 'Each server counts in its own memory, so each allows 100. Move the counter to Redis so all three servers share one count per user.' },
+      { type: 'w', tag: 'new', step: 6, q: 'Your AI feature calls an LLM API and starts getting 429 errors at peak time. What do you do?', a: 'Respect the retry-after header and back off with jitter (lesson 25), send the calls through a queue with a fixed number of workers (lesson 22) so you stay under the limit, cache repeated answers, and ask for a higher tier if needed.' },
+      { type: 'w', tag: 'new', step: 4, q: 'A partner needs to send bursts of 50 requests, but no more than 10 per second on average. Which algorithm and settings?', a: 'A token bucket with capacity 50 and a refill rate of 10 tokens per second.' },
+    ]},
+    { title: 'D. MCQ and true/false', qs: [
+      { type: 'mcq', tag: 'mcq', step: 2, q: 'Which status code means "too many requests, slow down"?', opts: ['403', '409', '429', '503'], ans: 2, a: '429 Too Many Requests, usually with Retry-After.' },
+      { type: 'mcq', tag: 'mcq', step: 4, q: 'Which algorithm allows short bursts while keeping a steady average rate?', opts: ['Fixed window', 'Leaky bucket', 'Token bucket', 'Round robin'], ans: 2, a: 'Saved-up tokens allow a burst up to the bucket size; the refill rate sets the average.' },
+      { type: 'mcq', tag: 'mcq', step: 5, q: 'NGINX\'s `limit_req` module limits requests using which method?', opts: ['Token bucket', 'Leaky bucket', 'Fixed window', 'Sliding log'], ans: 1, a: 'The NGINX docs say the limitation is done using the leaky bucket method, with an optional burst queue.' },
+      { type: 'tf', tag: 'new', step: 3, q: 'A fixed window limiter guarantees no client ever sends more than the limit in any 60-second span.', ans: false, a: 'A burst at the end of one window plus one at the start of the next can reach 2× the limit within 60 seconds.' },
+      { type: 'tf', tag: 'new', step: 2, q: 'Retry-After can be either a number of seconds or an HTTP date.', ans: true, a: 'Both forms are valid, for example `Retry-After: 120` or `Retry-After: Wed, 21 Oct 2026 07:28:00 GMT`.' },
+    ]},
+  ],
+});
