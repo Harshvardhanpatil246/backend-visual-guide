@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 49 live, 0 built and waiting for review, 2 not started.
+Status on 2026-12-30: 50 live, 0 built and waiting for review, 1 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -72,5 +72,5 @@ Status on 2026-12-30: 49 live, 0 built and waiting for review, 2 not started.
 | 47 | RAG End to End | must | R5 L5 | | ✅ Live (18 questions) |
 | 48 | Hallucinations and Evaluating LLM Apps | must | R5 L6 | | ✅ Live (20 questions) |
 | 49 | Tool Calling, Agents and MCP | must | R5 L7 | | ✅ Live (23 questions) |
-| 50 | Guardrails and Prompt Injection | must | R5 L8 | | ⬜ Not started |
+| 50 | Guardrails and Prompt Injection | must | R5 L8 | | ✅ Live (21 questions) |
 | 51 | Prompting vs RAG vs Fine-Tuning, and Serving Models | must | R5 L9 | | ⬜ Not started |
