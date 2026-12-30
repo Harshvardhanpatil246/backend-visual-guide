@@ -35,7 +35,7 @@ const COURSE = {
       { n: 21, id: 'concurrency-locking', title: 'Two Requests, One Row: Optimistic vs Pessimistic Locking', priority: 'imp', ready: true, q: 19, keys: 'race condition lost update version column select for update distributed lock' },
     ]},
     { id: 'distributed', title: 'Async & Distributed Systems', icon: 'pipe', blurb: 'Move slow work off the request path and keep many services working when parts fail.', lessons: [
-      { n: 22, id: 'queues-background-workers', title: 'Message Queues and Background Workers', priority: 'must', keys: 'queue pub sub kafka rabbitmq worker 202 accepted job status async' },
+      { n: 22, id: 'queues-background-workers', title: 'Message Queues and Background Workers', priority: 'must', ready: true, q: 22, keys: 'queue pub sub kafka rabbitmq worker 202 accepted job status async' },
       { n: 23, id: 'reliable-message-processing', title: 'At-Least-Once Delivery, Idempotent Consumers and DLQs', priority: 'imp', keys: 'delivery guarantees exactly once at most once dead letter queue duplicate' },
       { n: 24, id: 'monolith-vs-microservices', title: 'Monolith vs Microservices, API Gateway and Service Discovery', priority: 'must', keys: 'microservices monolith api gateway service discovery' },
       { n: 25, id: 'timeouts-retries-circuit-breaker', title: 'When Calls Fail: Timeouts, Retries and Circuit Breakers', priority: 'must', keys: 'timeout retry exponential backoff jitter circuit breaker graceful degradation' },
