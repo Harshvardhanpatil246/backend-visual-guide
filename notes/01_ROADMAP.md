@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 30 live, 0 built and waiting for review, 21 not started.
+Status on 2026-12-30: 31 live, 0 built and waiting for review, 20 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Status on 2026-12-30: 30 live, 0 built and waiting for review, 21 not started.
 | 12 | JWT, Access Tokens and Refresh Tokens | imp | R2 L3 | JWT is signed, not encrypted | ✅ Live (20 questions) |
 | 13 | OAuth 2.0, OpenID Connect and SSO | imp | R2 L4 | | ✅ Live (21 questions) |
 | 14 | Injection Attacks: SQL Injection and XSS | must | R2 L5 | | ✅ Live (19 questions) |
-| 15 | CSRF and CORS | imp | R2 L6 | | ⬜ Not started |
+| 15 | CSRF and CORS | imp | R2 L6 | | ✅ Live (23 questions) |
 | **3** | **Scaling the Backend** | | | | |
 | 16 | Scaling Out: Stateless Servers and Load Balancers | must | R3 L1 | | ✅ Live (22 questions) |
 | 17 | Caching: Serve Hot Reads from Memory | must | R3 L2 | | ✅ Live (19 questions) |

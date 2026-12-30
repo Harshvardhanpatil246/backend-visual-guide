@@ -24,7 +24,7 @@ const COURSE = {
       { n: 12, id: 'jwt-access-refresh', title: 'JWT, Access Tokens and Refresh Tokens', priority: 'imp', ready: true, q: 20, keys: 'json web token header payload signature expiry refresh revoke' },
       { n: 13, id: 'oauth-oidc-sso', title: 'OAuth 2.0, OpenID Connect and SSO', priority: 'imp', ready: true, q: 21, keys: 'oauth2 authorization code pkce openid connect single sign on google login' },
       { n: 14, id: 'injection-sqli-xss', title: 'Injection Attacks: SQL Injection and XSS', priority: 'must', ready: true, q: 19, keys: 'sql injection prepared statement parameterized xss cross site scripting owasp' },
-      { n: 15, id: 'csrf-and-cors', title: 'CSRF and CORS', priority: 'imp', keys: 'cross site request forgery samesite cors preflight options origin' },
+      { n: 15, id: 'csrf-and-cors', title: 'CSRF and CORS', priority: 'imp', ready: true, q: 23, keys: 'cross site request forgery samesite cors preflight options origin' },
     ]},
     { id: 'scaling', title: 'Scaling the Backend', icon: 'layers', blurb: 'Serve more users: scale out, cache hot data and keep the database healthy.', lessons: [
       { n: 16, id: 'scale-out-load-balancing', title: 'Scaling Out: Stateless Servers and Load Balancers', priority: 'must', ready: true, q: 22, keys: 'horizontal vertical scaling load balancer round robin least connections health check sticky session' },
