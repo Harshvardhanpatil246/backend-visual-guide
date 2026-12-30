@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 28 live, 0 built and waiting for review, 23 not started.
+Status on 2026-12-30: 29 live, 0 built and waiting for review, 22 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Status on 2026-12-30: 28 live, 0 built and waiting for review, 23 not started.
 | 05 | What Makes an API RESTful | must | R1 L5 | owns statelessness | ✅ Live (19 questions) |
 | 06 | Designing REST Endpoints and Versioning | must | R1 L6 | | ✅ Live (24 questions) |
 | 07 | Pagination, Filtering and Sorting | must | R1 L7 | | ✅ Live (21 questions) |
-| 08 | REST vs GraphQL vs gRPC vs SOAP | must | R1 L8 | | ⬜ Not started |
+| 08 | REST vs GraphQL vs gRPC vs SOAP | must | R1 L8 | | ✅ Live (22 questions) |
 | 09 | Real-Time Updates: Polling, SSE, WebSockets and Webhooks | must | R1 L9 | 202 + job status moved to 22 | ⬜ Not started |
 | **2** | **Authentication & Security** | | | | |
 | 10 | Authentication vs Authorization | must | R2 L1 | hashing, RBAC, MFA one line | ✅ Live (21 questions) |

@@ -15,7 +15,7 @@ const COURSE = {
       { n: 5, id: 'rest-principles', title: 'What Makes an API RESTful', priority: 'must', ready: true, q: 19, keys: 'rest constraints stateless resources uniform interface hateoas rest vs http' },
       { n: 6, id: 'rest-api-design', title: 'Designing REST Endpoints and Versioning', priority: 'must', ready: true, q: 24, keys: 'naming nouns path query params versioning openapi swagger documentation breaking change' },
       { n: 7, id: 'pagination-filtering', title: 'Pagination, Filtering and Sorting', priority: 'must', ready: true, q: 21, keys: 'offset limit cursor keyset page size sort filter' },
-      { n: 8, id: 'api-styles', title: 'REST vs GraphQL vs gRPC vs SOAP', priority: 'must', keys: 'graphql grpc protobuf soap xml over fetching under fetching' },
+      { n: 8, id: 'api-styles', title: 'REST vs GraphQL vs gRPC vs SOAP', priority: 'must', ready: true, q: 22, keys: 'graphql grpc protobuf soap xml over fetching under fetching' },
       { n: 9, id: 'realtime-webhooks', title: 'Real-Time Updates: Polling, SSE, WebSockets and Webhooks', priority: 'must', keys: 'long polling server sent events websocket webhook push streaming' },
     ]},
     { id: 'auth-security', title: 'Authentication & Security', icon: 'shield', blurb: 'Who is calling, what they may do, and the attacks every backend must stop.', lessons: [
