@@ -59,7 +59,7 @@ const COURSE = {
       { n: 39, id: 'airflow-orchestration', title: 'Orchestration with Airflow: DAGs, Retries and Backfills', priority: 'must', ready: true, q: 25, keys: 'airflow dag task operator schedule catchup backfill retry orchestration' },
       { n: 40, id: 'incremental-loads-idempotency', title: 'Incremental Loads, CDC and Idempotent Re-Runs', priority: 'must', ready: true, q: 24, keys: 'incremental load full load cdc change data capture watermark upsert merge exactly once duplicates' },
       { n: 41, id: 'data-quality-schema-evolution', title: 'Data Quality Checks and Schema Evolution', priority: 'must', ready: true, q: 22, keys: 'data quality null checks duplicates validation schema change evolution contract' },
-      { n: 42, id: 'design-a-data-pipeline', title: 'Design Walk-Through: a Data Pipeline', priority: 'must', keys: 'system design data pipeline capstone' },
+      { n: 42, id: 'design-a-data-pipeline', title: 'Design Walk-Through: a Data Pipeline', priority: 'must', ready: true, q: 21, keys: 'system design data pipeline capstone' },
     ]},
     { id: 'ai-eng', title: 'AI Engineering', icon: 'sparkle', blurb: 'Build reliable features on top of LLMs: APIs, prompts, embeddings, RAG, evaluation and agents.', lessons: [
       { n: 43, id: 'llm-basics', title: 'What an LLM Does: Tokens, Context Window, Temperature', priority: 'must', ready: true, q: 22, keys: 'llm token context window temperature top p next token transformer attention' },
