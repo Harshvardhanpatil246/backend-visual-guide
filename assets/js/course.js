@@ -54,7 +54,7 @@ const COURSE = {
       { n: 34, id: 'facts-dimensions-scd', title: 'Facts, Dimensions, Star Schema and SCD', priority: 'must', ready: true, q: 20, keys: 'fact table dimension table star schema snowflake schema slowly changing dimension scd type 2' },
       { n: 35, id: 'file-formats-partitioning', title: 'Row vs Columnar Formats and Partitioning', priority: 'imp', ready: true, q: 18, keys: 'parquet avro orc csv json columnar partition pruning bucketing' },
       { n: 36, id: 'spark-how-it-runs', title: 'How Spark Runs a Job', priority: 'must', ready: true, q: 19, keys: 'spark driver executor partition lazy evaluation transformation action dag rdd dataframe hadoop mapreduce' },
-      { n: 37, id: 'spark-shuffle-skew', title: 'Spark Shuffle and Data Skew', priority: 'must', keys: 'narrow wide transformation shuffle skew salting broadcast join repartition coalesce' },
+      { n: 37, id: 'spark-shuffle-skew', title: 'Spark Shuffle and Data Skew', priority: 'must', ready: true, q: 24, keys: 'narrow wide transformation shuffle skew salting broadcast join repartition coalesce' },
       { n: 38, id: 'kafka-basics', title: 'Kafka: Topics, Partitions, Offsets and Consumer Groups', priority: 'must', keys: 'kafka topic partition offset consumer group retention replay broker producer' },
       { n: 39, id: 'airflow-orchestration', title: 'Orchestration with Airflow: DAGs, Retries and Backfills', priority: 'must', keys: 'airflow dag task operator schedule catchup backfill retry orchestration' },
       { n: 40, id: 'incremental-loads-idempotency', title: 'Incremental Loads, CDC and Idempotent Re-Runs', priority: 'must', keys: 'incremental load full load cdc change data capture watermark upsert merge exactly once duplicates' },
