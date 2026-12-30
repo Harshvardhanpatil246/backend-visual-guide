@@ -134,7 +134,8 @@
             tb: { type: 'tag', of: 's7', text: 'millions of tiny files', dy: 30, tone: 'bad' },
             tg: { type: 'tag', of: 'g2', text: 'few big files', dy: -30, tone: 'good' } },
           flows: [
-            { path: ['job', 's4'], kind: 'job', count: 8, gap: 0.3, labels: ['open', 'open', 'open', 'open', 'open', 'open', 'open', 'open'], every: 5.5 },
+            { path: ['job', 's1'], kind: 'job', label: 'open each file', every: 5.5 },
+            ...['s0', 's2', 's4', 's6', 's8'].map((t, i) => ({ path: ['job', t], kind: 'job', delay: 0.3 + i * 0.25, every: 5.5 })),
             { path: ['job', 'g2'], kind: 'ok', label: 'read', delay: 0.5, every: 5.5 }] },
       },
       {

@@ -28,18 +28,18 @@
       {
         short: 'Lost update', kind: 'problem', title: 'Two users, one seat: the lost update',
         body: [
-          'Asha and Rahul tap Book on the last seat of a bus at the same moment. Their requests land on two servers. Each server reads the row, sees one seat left, and writes zero plus a booking.',
-          'Both succeed, and the seat is sold twice. The second write silently overwrote the first. This race is called a **lost update**. It happens whenever code reads, checks, then writes, and another request slips in between.',
+          'Asha and Rahul tap Book on the last bus seat at the same moment, and their requests land on two servers. Each server reads the row, sees one seat left, and writes zero plus a booking.',
+          'Both succeed: the seat is sold twice. This race is a **lost update**. It happens whenever code reads, checks, then writes, and another request slips in between.',
         ],
         blocks: [
-          { type: 'table', head: ['Time', 'Server A (Asha)', 'Server B (Rahul)'], rows: [['1', 'reads: 1 left', ''], ['2', '', 'reads: 1 left'], ['3', 'writes 0, books', ''], ['4', '', 'writes 0, books']] },
-          { type: 'callout', tone: 'note', text: 'Race conditions and mutexes are in the OS course. Here the shared thing is a database row, and the two "threads" are requests on different servers.' },
+          { type: 'steps', items: ['A reads: 1 left', 'B reads: 1 left', 'A writes 0 and books', 'B writes 0 and books: sold twice'] },
+          { type: 'callout', tone: 'note', text: 'Race conditions are in the OS course. Here the shared thing is a database row.' },
         ],
         scene: { ents: { ...BASE, row: { ...ROW, color: 'red', lines: ['seats_left = 0', 'booked by: Asha AND Rahul'] },
             t1: { type: 'tag', of: 'db', text: 'sold twice', tone: 'bad', dx: 0, dy: -30 } },
           links: LINKS,
           flows: [{ path: A, kind: 'req', label: 'read: 1 left', back: { kind: 'ok', label: 'booked' }, every: 6 },
-            { path: B, kind: 'req', label: 'read: 1 left', back: { kind: 'ok', label: 'booked' }, delay: 0.3, every: 6 }] },
+            { path: B, kind: 'req', label: 'read: 1 left', back: { kind: 'ok', label: 'booked' }, delay: 1.3, every: 6 }] },
       },
       {
         short: 'Pessimistic', kind: 'how', title: 'Pessimistic locking: lock the row first',
@@ -89,8 +89,8 @@
           right: { title: 'Optimistic (version check)', items: ['Clashes are rare', 'No waiting; the loser retries or gets 409', 'version column in the WHERE'] } }],
         scene: { ents: { t3: null, row: { ...ROW, icon: 'lock', color: 'yellow', title: 'trip 12 (hot)', lines: ['many buyers', 'lock first'] },
             row2: { type: 'card', pos: [280, 125], title: 'profile 7 (calm)', icon: 'check', color: 'green', lines: ['rare edits', 'version check'] } },
-          flows: [{ path: A, kind: 'req', count: 3, gap: 0.3, labels: ['book'], every: 4 },
-            { path: B, kind: 'req', count: 3, gap: 0.3, labels: ['book'], delay: 0.2, every: 4 },
+          flows: [{ path: A, kind: 'req', count: 4, gap: 0.3, every: 4 },
+            { path: B, kind: 'req', count: 4, gap: 0.3, delay: 0.15, every: 4 },
             { path: B, kind: 'data', label: 'edit profile', delay: 2.4, every: 8 }] },
       },
       {
@@ -111,7 +111,7 @@
             db: { state: 'good' },
             t4: { type: 'tag', of: 'db', text: 'check + write in one step', tone: 'good', dx: 0, dy: -30 } },
           flows: [{ path: A, kind: 'sql', label: 'left - 1', back: { kind: 'ok', label: '1 row' }, every: 6 },
-            { path: B, kind: 'sql', label: 'left - 1', back: { kind: 'fail', label: '0 rows: full' }, delay: 0.4, every: 6 }] },
+            { path: B, kind: 'sql', label: 'left - 1', back: { kind: 'fail', label: '0 rows: full' }, delay: 1.3, every: 6 }] },
       },
       {
         short: 'Distributed lock', kind: 'depth', title: 'When it is not a row: a distributed lock',
@@ -143,7 +143,7 @@
         ],
         scene: { ents: { t5: null, redis: { state: null }, db: { state: 'hl' }, row: { state: null } },
           flows: [{ path: A, kind: 'sql', label: 'left - 1', back: { kind: 'ok', label: 'booked' }, every: 6 },
-            { path: B, kind: 'sql', label: 'left - 1', back: { kind: 'fail', label: 'sold out' }, delay: 0.4, every: 6 }] },
+            { path: B, kind: 'sql', label: 'left - 1', back: { kind: 'fail', label: 'sold out' }, delay: 1.3, every: 6 }] },
       },
       {
         short: 'Recap', kind: 'recap', title: 'Recap',
@@ -156,7 +156,7 @@
           'Across servers for non-database work: a Redis lock with NX and an expiry.'] }],
         scene: { ents: { db: { state: 'good' } },
           flows: [{ path: A, kind: 'sql', label: 'book', back: { kind: 'ok', label: 'booked' }, every: 6 },
-            { path: B, kind: 'sql', label: 'book', back: { kind: 'fail', label: '409' }, delay: 0.4, every: 6 }] },
+            { path: B, kind: 'sql', label: 'book', back: { kind: 'fail', label: '409' }, delay: 1.3, every: 6 }] },
       },
     ],
   });
