@@ -56,7 +56,7 @@ const COURSE = {
       { n: 36, id: 'spark-how-it-runs', title: 'How Spark Runs a Job', priority: 'must', ready: true, q: 19, keys: 'spark driver executor partition lazy evaluation transformation action dag rdd dataframe hadoop mapreduce' },
       { n: 37, id: 'spark-shuffle-skew', title: 'Spark Shuffle and Data Skew', priority: 'must', ready: true, q: 24, keys: 'narrow wide transformation shuffle skew salting broadcast join repartition coalesce' },
       { n: 38, id: 'kafka-basics', title: 'Kafka: Topics, Partitions, Offsets and Consumer Groups', priority: 'must', ready: true, q: 25, keys: 'kafka topic partition offset consumer group retention replay broker producer' },
-      { n: 39, id: 'airflow-orchestration', title: 'Orchestration with Airflow: DAGs, Retries and Backfills', priority: 'must', keys: 'airflow dag task operator schedule catchup backfill retry orchestration' },
+      { n: 39, id: 'airflow-orchestration', title: 'Orchestration with Airflow: DAGs, Retries and Backfills', priority: 'must', ready: true, q: 25, keys: 'airflow dag task operator schedule catchup backfill retry orchestration' },
       { n: 40, id: 'incremental-loads-idempotency', title: 'Incremental Loads, CDC and Idempotent Re-Runs', priority: 'must', keys: 'incremental load full load cdc change data capture watermark upsert merge exactly once duplicates' },
       { n: 41, id: 'data-quality-schema-evolution', title: 'Data Quality Checks and Schema Evolution', priority: 'must', keys: 'data quality null checks duplicates validation schema change evolution contract' },
       { n: 42, id: 'design-a-data-pipeline', title: 'Design Walk-Through: a Data Pipeline', priority: 'must', keys: 'system design data pipeline capstone' },
