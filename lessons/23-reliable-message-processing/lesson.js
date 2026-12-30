@@ -1,0 +1,191 @@
+/* Lesson 23: At-Least-Once Delivery, Idempotent Consumers and DLQs (research: notes/research/lessons/23-reliable-message-processing.md; R3 L8) */
+(() => {
+  // producer -> queue -> two workers -> database; a dead-letter queue below the queue
+  const BASE = {
+    api: { type: 'server', pos: [-320, -40], size: [56, 56], units: 2, label: 'API', sub: 'producer' },
+    queue: { type: 'queue', pos: [-150, -20], items: ['m-81', 'm-82'], slots: 4, label: 'Queue' },
+    w1: { type: 'box', pos: [40, -105], size: [56, 56, 34], color: 'teal', icon: 'gear', label: 'Worker 1' },
+    w2: { type: 'box', pos: [40, 30], size: [56, 56, 34], color: 'teal', icon: 'gear', label: 'Worker 2' },
+    db: { type: 'db', pos: [240, -40], r: 30, label: 'Orders DB' },
+  };
+  const LINKS = { a: { from: 'api', to: 'queue' }, q1: { from: 'queue', to: 'w1' }, q2: { from: 'queue', to: 'w2' }, d1: { from: 'w1', to: 'db' }, d2: { from: 'w2', to: 'db' } };
+  const DLQ = { type: 'queue', pos: [-150, 130], items: [{ t: 'bad', color: 'red' }], slots: 3, color: 'red', label: 'Dead-letter queue', sub: 'kept for a human' };
+  const LANES = {
+    nA: { type: 'note', pos: [-372, -160], text: 'At-most-once: ack, then work', align: 'start', tone: 'bad' },
+    qa: { type: 'queue', pos: [-200, -85], items: ['m'], slots: 3, label: 'Queue' },
+    wa: { type: 'box', pos: [0, -85], size: [56, 56, 34], color: 'teal', icon: 'gear', label: 'Worker' },
+    da: { type: 'db', pos: [200, -85], r: 26, h: 44, label: 'Database' },
+    nB: { type: 'note', pos: [-372, 30], text: 'At-least-once: work, then ack', align: 'start', tone: 'good' },
+    qb: { type: 'queue', pos: [-200, 110], items: ['m'], slots: 3, label: 'Queue' },
+    wb: { type: 'box', pos: [0, 110], size: [56, 56, 34], color: 'teal', icon: 'gear', label: 'Worker' },
+    dbb: { type: 'db', pos: [200, 110], r: 26, h: 44, label: 'Database' },
+  };
+
+  BK.lesson({
+    id: 'reliable-message-processing',
+    summary: 'Queues deliver at least once, so a message can arrive twice. Make consumers idempotent, park messages that keep failing in a dead-letter queue, and key messages when order matters.',
+    minutes: 9,
+    pronounce: { SQS: 'S Q S', RabbitMQ: 'rabbit M Q', DLQ: 'D L Q', DLQs: 'D L Qs', FIFO: 'fife-oh', idempotent: 'eye-dem-poh-tent', Idempotent: 'Eye-dem-poh-tent', idempotency: 'eye-dem-poh-ten-see' },
+    goals: [
+      { text: 'Why a message can be delivered twice', step: 1 },
+      { text: 'At-most-once, at-least-once and exactly-once', step: 2 },
+      { text: 'Idempotent consumers: processed-message ids, upserts, keys', step: 4 },
+      { text: 'Retries, poison messages and dead-letter queues', step: 5 },
+      { text: 'Keeping order with keys', step: 6 },
+    ],
+    steps: [
+      {
+        short: 'Delivered twice', kind: 'problem', title: 'The same message, delivered twice',
+        body: [
+          'Worker 1 takes message 81, "refund ₹500", and issues the refund. Then it crashes before it can **acknowledge** the message.',
+          'The broker never got the ack, so it gives message 81 to worker 2, exactly as lesson 22 promised: no job is lost. Worker 2 refunds again. The customer gets ₹1,000. Redelivery protects you from losing work, and the price is that the same message can arrive more than once.',
+        ],
+        blocks: [{ type: 'callout', tone: 'insight', text: 'Duplicates also come from the broker itself: SQS standard queues may hand out a copy twice, and AWS tells you to design consumers to be idempotent.' }],
+        scene: { ents: { ...BASE, w1: { ...BASE.w1, state: 'bad' },
+            t1: { type: 'tag', of: 'w1', text: 'crashed before ack', tone: 'bad', dx: 0, dy: -30 },
+            refunds: { type: 'card', pos: [255, 110], title: 'order 81 refunds', icon: 'coin', color: 'red', lines: ['₹500  by worker 1', '₹500  by worker 2  ← twice'] } },
+          links: LINKS,
+          flows: [{ path: ['queue', 'w1'], kind: 'job', label: 'm-81', every: 10 },
+            { path: ['w1', 'db'], kind: 'data', label: 'refund ₹500', delay: 1.2, every: 10 },
+            { path: ['queue', 'w2'], kind: 'job', label: 'm-81 again', delay: 3.8, every: 10 },
+            { path: ['w2', 'db'], kind: 'data', label: 'refund ₹500', delay: 5.2, every: 10 }] },
+      },
+      {
+        short: 'Delivery guarantees', kind: 'compare', title: 'At-most-once, at-least-once, exactly-once',
+        body: [
+          'It depends on when you acknowledge. Ack first, then work: a crash loses the message. That is **at-most-once**. Work first, then ack: a crash means the message comes again. That is **at-least-once**, the default for SQS, Kafka and RabbitMQ with manual acks.',
+          '**Exactly-once** across separate systems is very hard. In practice it is at-least-once delivery plus a consumer that ignores repeats, so the effect happens once.',
+        ],
+        blocks: [
+          { type: 'table', head: ['Guarantee', 'Result of a crash'], rows: [
+            ['At-most-once', 'message lost'],
+            ['At-least-once', 'message repeated'],
+            ['Effectively once', 'repeat ignored (dedupe)']] },
+          { type: 'callout', tone: 'note', text: 'Producer side: write the event to an **outbox** table in the order\'s transaction; a relay publishes it.' },
+        ],
+        scene: { reset: true, ents: { ...LANES,
+            t2: { type: 'tag', of: 'wa', text: 'message lost', tone: 'bad', dx: 0, dy: -30 },
+            t3: { type: 'tag', of: 'wb', text: 'runs twice', tone: 'info', dx: 0, dy: -30 } },
+          links: { la: { from: 'qa', to: 'wa' }, lb: { from: 'wa', to: 'da' }, lc: { from: 'qb', to: 'wb' }, ld: { from: 'wb', to: 'dbb' } },
+          flows: [{ path: ['qa', 'wa'], kind: 'job', label: 'msg', back: { kind: 'ok', label: 'ack' }, every: 8 },
+            { path: ['wa', 'da'], kind: 'fail', label: 'crash: not saved', drop: true, delay: 2.8, every: 8 },
+            { path: ['qb', 'wb'], kind: 'job', label: 'msg', every: 8 },
+            { path: ['wb', 'dbb'], kind: 'data', label: 'saved', delay: 1.4, every: 8 },
+            { path: ['wb', 'qb'], kind: 'fail', label: 'crash: no ack', drop: true, delay: 3, every: 8 },
+            { path: ['qb', 'wb'], kind: 'job', label: 'again', delay: 4.8, every: 8 }] },
+      },
+      {
+        short: 'Idempotent consumer', kind: 'how', title: 'The idempotent consumer: remember what you processed',
+        body: [
+          'Give every message a unique id. In the same database transaction that does the work, insert that id into a **processed_messages** table where the id is the primary key.',
+          'The first time, the insert succeeds and the refund is recorded. A duplicate hits the key, the insert fails, and the worker rolls back, skips the work and acks the message. Because both writes are in one transaction, you can never record the id without the work, or the work without the id.',
+        ],
+        blocks: [{ type: 'code', lang: 'sql', lines: [
+          'BEGIN;',
+          'INSERT INTO processed_messages',
+          "  (msg_id) VALUES ('m-81');",
+          '-- duplicate key? seen it: skip',
+          "UPDATE orders SET status='refunded'",
+          '  WHERE id = 81;',
+          'COMMIT;'] }],
+        scene: { reset: true, ents: { ...BASE, db: { ...BASE.db, state: 'hl' },
+            seen: { type: 'card', pos: [255, 110], title: 'processed_messages', icon: 'check', color: 'green', lines: ['msg_id (primary key)', 'm-81'] },
+            t4: { type: 'tag', of: 'w2', text: 'skip, then ack', tone: 'good', dx: 0, dy: 125 } },
+          links: LINKS,
+          flows: [{ path: ['queue', 'w1'], kind: 'job', label: 'm-81', every: 10 },
+            { path: ['w1', 'db'], kind: 'sql', label: 'INSERT m-81', back: { kind: 'ok', label: '1 row: refund' }, delay: 1.2, every: 10 },
+            { path: ['queue', 'w2'], kind: 'job', label: 'm-81 again', delay: 4.6, every: 10 },
+            { path: ['w2', 'db'], kind: 'sql', label: 'INSERT m-81', back: { kind: 'fail', label: 'exists: skip' }, delay: 6, every: 10 }] },
+      },
+      {
+        short: 'Safe to repeat', kind: 'how', title: 'Make the effect itself safe to repeat',
+        body: [
+          'Often the work can be made safe to run twice. Setting a value is: `status = paid` twice gives the same row. Adding is not: subtracting ₹500 twice takes ₹1,000. Prefer upserts and set-style updates keyed by a business id.',
+          'When the effect lives in another system, pass the message id as an **idempotency key** (lesson 2). The payment provider then refunds only once per key. Data pipelines follow the same rule: a re-run should overwrite or merge, never append again.',
+        ],
+        blocks: [{ type: 'compare',
+          left: { title: 'Safe to repeat', items: ["SET status = 'paid'", 'INSERT ... ON CONFLICT DO NOTHING', 'Provider call with an idempotency key'] },
+          right: { title: 'Not safe to repeat', items: ['balance = balance - 500', 'Plain INSERT of a new row', 'Send email with no record of it'] } }],
+        scene: { ents: { seen: null, t4: null, db: { state: 'dim' },
+            pay: { type: 'cloud', pos: [255, 130], w: 120, top: 'Payments', label: 'Payments API', state: 'hl' },
+            t5: { type: 'tag', of: 'pay', text: 'one refund per key', tone: 'good', dx: 0, dy: -14 } },
+          links: { p1: { from: 'w1', to: 'pay' }, p2: { from: 'w2', to: 'pay' } },
+          flows: [{ path: ['w1', 'pay'], kind: 'auth', label: 'key: m-81', back: { kind: 'ok', label: 'refunded' }, every: 8 },
+            { path: ['w2', 'pay'], kind: 'auth', label: 'key: m-81', back: { kind: 'ok', label: 'same result' }, delay: 3.6, every: 8 }] },
+      },
+      {
+        short: 'Poison and DLQ', kind: 'how', title: 'Poison messages and the dead-letter queue',
+        body: [
+          'Temporary errors, like a timeout, deserve a few **retries** with growing gaps between them (lesson 25). But a **poison message**, one with bad data or one that hits a bug, fails every time. Left alone, it crashes worker after worker and blocks the queue.',
+          'So set a limit. After a few failed attempts, the message is moved to a **dead-letter queue**. Nothing is lost: you get an alert, inspect it, fix the bug or the data, and send it back.',
+        ],
+        blocks: [{ type: 'table', head: ['Broker', 'How a message reaches the DLQ'], rows: [
+          ['Amazon SQS', 'received more than `maxReceiveCount` times'],
+          ['RabbitMQ', 'rejected without requeue, or over the delivery limit'],
+          ['Kafka', 'your consumer writes it to a DLQ topic']] }],
+        scene: { ents: { pay: null, t5: null, db: { state: null },
+            queue: { ...BASE.queue, items: [{ t: 'bad', color: 'red' }, 'm-82'] },
+            w1: { state: 'bad' },
+            dlq: { ...DLQ, state: 'hl' },
+            t6: { type: 'tag', of: 'dlq', text: 'alert · inspect · fix · redrive', tone: 'info', dx: 190, dy: 85 } },
+          links: { dl: { from: 'queue', to: 'dlq', dashed: true, color: 'red' } },
+          flows: [{ path: ['queue', 'w1'], kind: 'fail', count: 3, gap: 1.2, labels: ['try 1', 'try 2', 'try 3'], drop: true, every: 9 },
+            { path: ['queue', 'dlq'], kind: 'fail', label: 'after 3 tries', delay: 5.2, every: 9 },
+            { path: ['queue', 'w2'], kind: 'job', label: 'm-82', back: { kind: 'ok', label: 'ack' }, delay: 6.4, every: 9 }] },
+      },
+      {
+        short: 'Keeping order', kind: 'how', title: 'Keeping order: one lane per key',
+        body: [
+          'Many workers on one queue do not keep order: one worker can finish "shipped" before another finishes "paid". When order matters, send all events of one order down one lane.',
+          'Kafka does this with keys: events with the same key, such as the order id, go to the same partition and are read in order, one consumer per partition. SQS FIFO queues use a message group id. Order holds per key, not across everything, and retries or a DLQ can still break it.',
+        ],
+        blocks: [{ type: 'callout', tone: 'note', text: 'Partitions and consumer groups are lesson 38. Here you only need the rule: same key, same lane, same order.' }],
+        scene: { reset: true, ents: {
+            pr: { type: 'server', pos: [-330, 15], size: [56, 56], units: 2, label: 'Order service' },
+            p0: { type: 'queue', pos: [-130, -70], items: ['new', 'paid', 'ship'], slots: 3, cell: 30, label: 'Partition 0', sub: 'order 81' },
+            p1: { type: 'queue', pos: [-130, 105], items: ['new', 'paid'], slots: 3, cell: 30, label: 'Partition 1', sub: 'order 82' },
+            cA: { type: 'box', pos: [80, -70], size: [56, 56, 34], color: 'teal', icon: 'gear', label: 'Consumer A' },
+            cB: { type: 'box', pos: [80, 105], size: [56, 56, 34], color: 'teal', icon: 'gear', label: 'Consumer B' },
+            ord: { type: 'card', pos: [270, 10], title: 'order 81, in order', icon: 'list', color: 'purple', lines: ['1  created', '2  paid', '3  shipped'] },
+            t7: { type: 'tag', of: 'pr', text: 'key = order_id', tone: 'accent', dy: -30 } },
+          links: { k0: { from: 'pr', to: 'p0' }, k1: { from: 'pr', to: 'p1' }, c0: { from: 'p0', to: 'cA' }, c1: { from: 'p1', to: 'cB' } },
+          flows: [{ path: ['pr', 'p0'], kind: 'event', label: 'order 81', every: 6 },
+            { path: ['pr', 'p1'], kind: 'event', label: 'order 82', delay: 1, every: 6 },
+            { path: ['p0', 'cA'], kind: 'job', count: 3, gap: 0.6, labels: ['created', 'paid', 'shipped'], delay: 2, every: 6 },
+            { path: ['p1', 'cB'], kind: 'job', count: 2, gap: 0.6, labels: ['created', 'paid'], delay: 2.4, every: 6 }] },
+      },
+      {
+        short: 'Interview', kind: 'interview', title: 'Say it in the interview',
+        body: ['After "use a queue", the follow-ups are always: what if a message arrives twice, what if it keeps failing, and does order matter?'],
+        blocks: [
+          { type: 'say', title: 'Interview definition', text: 'Most queues deliver at least once: if a worker dies before it acknowledges, the message comes again. So consumers are made idempotent, and messages that keep failing are moved to a dead-letter queue.' },
+          { type: 'say', title: '30-second answer', text: 'I ack after the work, so delivery is at-least-once: a crash means redelivery and duplicates. Exactly-once across systems is really at-least-once plus an idempotent consumer. I dedupe with a processed-messages table keyed by message id in the same transaction, upserts, and idempotency keys for external APIs. Temporary errors get a few retries with backoff; poison messages go to a dead-letter queue, with an alert. When order matters, I key messages by order id.' },
+          { type: 'qa', items: [
+            { q: 'How do you handle duplicates?', a: 'Idempotent consumer: record processed ids in the same transaction, or make the effect safe to repeat.' },
+            { q: 'What is a dead-letter queue?', a: 'Where messages go after N failures, to inspect and replay.' },
+            { q: 'Offset not committed after processing?', a: 'The message is read again after a restart, so processing must be idempotent.' }] },
+        ],
+        scene: { reset: true, ents: { ...BASE, dlq: DLQ },
+          links: { ...LINKS, dl: { from: 'queue', to: 'dlq', dashed: true, color: 'red' } },
+          flows: [{ path: ['queue', 'w1'], kind: 'job', label: 'm-81', back: { kind: 'ok', label: 'ack' }, every: 8 },
+            { path: ['w1', 'db'], kind: 'sql', label: 'INSERT m-81', back: { kind: 'ok' }, delay: 1.2, every: 8 },
+            { path: ['queue', 'w2'], kind: 'job', label: 'm-81 again', delay: 3.6, every: 8 },
+            { path: ['w2', 'db'], kind: 'sql', label: 'INSERT m-81', back: { kind: 'fail', label: 'skip' }, delay: 4.8, every: 8 }] },
+      },
+      {
+        short: 'Recap', kind: 'recap', title: 'Recap',
+        body: ['Assume every message can arrive twice and some will never succeed. Design for both, and the queue becomes safe to rely on.'],
+        blocks: [{ type: 'checklist', items: [
+          'Ack after the work: at-least-once. A crash means redelivery, so duplicates happen.',
+          'Exactly-once in practice = at-least-once + an idempotent consumer.',
+          'Dedupe with a processed-message id in the same transaction, upserts, or idempotency keys.',
+          'Retry temporary errors with backoff; move poison messages to a DLQ and alert.',
+          'When order matters, key the messages so one key stays in one lane.'] }],
+        scene: { ents: { w1: { state: 'good' }, w2: { state: 'good' } },
+          flows: [{ path: ['queue', 'w1'], kind: 'job', back: { kind: 'ok', label: 'ack' }, every: 6 },
+            { path: ['queue', 'w2'], kind: 'job', back: { kind: 'ok', label: 'ack' }, delay: 2, every: 6 },
+            { path: ['queue', 'dlq'], kind: 'fail', label: 'poison', delay: 4, every: 6 }] },
+      },
+    ],
+  });
+})();
