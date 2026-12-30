@@ -1,0 +1,46 @@
+/* Question bank: Lesson 49. "verified" = the question appears on the interview lists named in src (counted in notes/research/R5-ai-eng.md, rechecked in notes/research/lessons/49-tool-calling-agents.md). */
+BK.bank('tool-calling-agents', {
+  intro: 'Ranked from 15 AI-engineering interview lists and roadmaps (DataCamp, Aced, Analytics Vidhya, Masai, Scaler, lets-code, dev.to, three GitHub lists, roadmap.sh), rechecked against four lists in December 2026.',
+  sections: [
+    { title: 'A. Most asked', note: 'Seen on real interview lists. Learn these answers well.', qs: [
+      { type: 'w', tag: 'verified', pri: 'must', step: 3, src: 'DataCamp Agentic; Aced; amitshekhariitbhu; llmgenai; Analytics Vidhya RAG; Masai; dev.to playbook; Scaler; lets-code; roadmap.sh (10 of 15 lists)',
+        q: 'What is an AI agent? How is it different from a single LLM call?', a: 'A single call takes a prompt and returns text once. An agent runs the model in a loop with tools: it reasons, calls a tool, observes the result and decides the next step until the task is done or a limit is hit. The model chooses the steps; the application runs the tools and enforces the limits.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 1, src: 'DataCamp AI Eng; DataCamp Agentic; amitshekhariitbhu; llmgenai; Masai; dev.to playbook; lets-code; roadmap.sh (8 of 15 lists)',
+        q: 'What is function (tool) calling, and how does it work?', a: 'You send the model a list of tools, each with a name, a description and a JSON schema for its inputs. When a tool would help, the model replies with a tool call: the tool name and JSON arguments. It does not run anything; your code validates the arguments, runs the function, and sends back a tool result, which the model uses to answer.' },
+      { type: 'w', tag: 'verified', pri: 'must', step: 3, src: 'dev.to playbook; amitshekhariitbhu (part of the agent-loop question, 10 of 15 lists)',
+        q: 'What is the ReAct pattern?', a: 'Reasoning plus acting: the model alternates between a reasoning step and an action (a tool call), and each observation feeds the next reasoning step. Grounding steps in real tool results makes the agent more accurate and its decisions easier to inspect.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 4, src: 'amitshekhariitbhu; Masai; dev.to playbook; lets-code (4 of 15 lists)',
+        q: 'What are the failure modes of agents, and how do you stop infinite loops and runaway cost?', a: 'Infinite loops, wrong tool choice, malformed arguments, token and cost blow-ups, and irreversible actions. Guards: a maximum number of steps, timeouts, a token or cost budget, detecting repeated identical calls, schema validation of arguments, least-privilege tools, human approval before irreversible actions, and tracing every step.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 5, src: 'Analytics Vidhya RAG; Masai; dev.to playbook; Scaler (4 of 15 lists)',
+        q: 'Workflow or agent: when would you not use an agent?', a: 'A workflow runs the LLM and tools through steps fixed in code; an agent lets the model choose its steps. Use a workflow when you know the steps: it is cheaper, faster and easier to test. Use an agent only when the steps depend on what turns up, because agents cost more and their errors compound.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 6, src: 'amitshekhariitbhu; Masai; dev.to playbook; lets-code (4 of 15 lists)',
+        q: 'What is MCP (Model Context Protocol)?', a: 'An open standard for connecting AI applications to tools and data, often described as a USB-C port for AI apps. The host (the AI app) creates one MCP client per MCP server; servers expose tools, resources and prompts over JSON-RPC, locally over stdio or remotely over HTTP.' },
+      { type: 'w', tag: 'verified', pri: 'imp', step: 6, src: 'amitshekhariitbhu (part of the MCP question, 4 of 15 lists)',
+        q: 'How is MCP different from function calling?', a: 'Function calling is the model-side mechanism: the model asks for a tool with arguments. MCP is the application-side standard for discovering and calling tools on servers (tools/list, tools/call). A tool built once as an MCP server works in any MCP host, without a custom integration per app.' },
+      { type: 'w', tag: 'verified', pri: 'aware', step: 4, src: 'DataCamp Agentic; amitshekhariitbhu',
+        q: 'What is human-in-the-loop for agents, and when do you need it?', a: 'A person reviews or approves certain steps before the agent continues. Use it for irreversible or high-risk actions such as refunds, payments, deletions or messages to customers, and for cases the agent is unsure about.' },
+      { type: 'w', tag: 'verified', pri: 'aware', step: 5, src: 'dev.to playbook; amitshekhariitbhu',
+        q: 'When would you use multiple agents instead of one?', a: 'Default to a single agent. Use several only when the work splits into genuinely separate parts; each extra agent adds latency, cost and new ways to fail.' },
+    ]},
+    { title: 'B. Concepts', qs: [
+      { type: 'w', tag: 'core', step: 1, q: 'What goes into a tool definition, and why does the description matter?', a: 'A name, a description and a JSON schema of the inputs. The model decides when to call the tool and how to fill the arguments from the name and description, so a clear description of what it does and when to use it directly improves tool choice.' },
+      { type: 'w', tag: 'core', step: 2, q: 'What should your code do when a tool fails?', a: 'Still return a result for that call, marked as an error, with a message that says what went wrong and what to try. The model can retry or explain to the user; cap the retries in your loop.' },
+      { type: 'w', tag: 'core', step: 4, q: 'What makes a good tool for an agent?', a: 'Narrow purpose, a clear name and description, typed arguments with safe defaults, error messages the model can act on, the least permission that works, and safe repeats (idempotent), since the agent may call it again.' },
+      { type: 'w', tag: 'core', step: 3, q: 'What is short-term vs long-term memory for an agent?', a: 'Short-term memory is the message list in the context window: the conversation, tool calls and results so far. Long-term memory is an external store, often a database or vector store, that the app saves facts to and retrieves when needed.' },
+      { type: 'w', tag: 'core', step: 1, q: 'When should you not use tool calling?', a: 'When the model can answer from text alone (summaries, translation, general questions) and there is no action or fresh data needed. Each tool call adds a round trip and tokens.' },
+    ]},
+    { title: 'C. Scenarios', qs: [
+      { type: 'w', tag: 'new', step: 4, q: 'The dispute agent keeps calling get_transaction with the same id again and again. What do you add?', a: 'Detect repeated identical calls and stop, cap the number of steps, and return a clear error or the cached result so the model moves on. Log the trace to see why it loops.' },
+      { type: 'w', tag: 'new', step: 2, q: 'The model calls create_ticket with a missing reason or a malformed transaction id. How do you fix it?', a: 'Validate arguments against the schema before running (or use strict mode), return an error result that names the problem so the model can retry, and improve the tool description and parameter descriptions.' },
+      { type: 'w', tag: 'new', step: 4, q: 'A user asks the assistant to refund ₹5,000. How should the agent handle it?', a: 'The refund tool must not run on the model\'s decision alone: the backend checks the user\'s permissions and the transaction, and a person approves before the irreversible action. The agent can prepare the request and explain that it is pending approval.' },
+      { type: 'w', tag: 'new', step: 6, q: 'Three AI apps in your company each need the ticketing tool. How do you avoid writing three integrations?', a: 'Expose ticketing as an MCP server with a create_ticket tool. Each app is an MCP host that connects to it with its own client and discovers the tool with tools/list.' },
+    ]},
+    { title: 'D. MCQ and true/false', qs: [
+      { type: 'mcq', tag: 'mcq', step: 2, q: 'With Anthropic\'s API, what stop reason tells you the model wants a tool?', opts: ['end_turn', 'tool_use', 'max_tokens', 'function'], ans: 1, a: 'The response has stop_reason "tool_use" and one or more tool_use blocks.' },
+      { type: 'mcq', tag: 'mcq', step: 6, q: 'Which is NOT one of the three MCP server primitives?', opts: ['tools', 'resources', 'prompts', 'sessions'], ans: 3, a: 'Servers expose tools, resources and prompts.' },
+      { type: 'mcq', tag: 'mcq', step: 6, q: 'An MCP host connects to three MCP servers. How many MCP clients does it create?', opts: ['one shared client', 'one per server: three', 'one per tool', 'none'], ans: 1, a: 'The host creates one MCP client for each MCP server.' },
+      { type: 'tf', tag: 'new', step: 1, q: 'Tool definitions are free: they do not count as tokens.', ans: false, a: 'Names, descriptions and schemas are sent with every request and billed as input tokens.' },
+      { type: 'tf', tag: 'new', step: 5, q: 'An agent is always better than a fixed workflow.', ans: false, a: 'Agents are slower, costlier and harder to test; use a workflow when the steps are known.' },
+    ]},
+  ],
+});

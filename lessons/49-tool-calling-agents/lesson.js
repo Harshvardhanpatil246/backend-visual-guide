@@ -1,0 +1,182 @@
+/* Lesson 49: Tool Calling, Agents and MCP (research: notes/research/R5-ai-eng.md L7; notes/research/lessons/49-tool-calling-agents.md) */
+(() => {
+  // --- the UPI-dispute assistant: user → API (runs the tools) ↔ model; tools on the right ---
+  const BASE = {
+    asha: { type: 'user', pos: [-340, 90], label: 'Asha' },
+    api: { type: 'server', pos: [-190, 50], label: 'Dispute API', sub: 'runs the tools' },
+    llm: { type: 'chip', pos: [10, -110], top: 'LLM', label: 'Model' },
+    pay: { type: 'db', pos: [250, -120], r: 32, label: 'Payments DB', sub: 'get_transaction' },
+    tix: { type: 'box', pos: [270, 10], size: [60, 60, 32], color: 'yellow', icon: 'tag', label: 'Tickets', sub: 'create_ticket' },
+  };
+  const LINKS = { l1: { from: 'asha', to: 'api' }, l2: { from: 'api', to: 'llm' }, l3: { from: 'api', to: 'pay' }, l4: { from: 'api', to: 'tix' } };
+  const LOOP_FLOWS = [
+    { path: ['llm', 'api'], kind: 'event', label: 'get_transaction', every: 9 },
+    { path: ['api', 'pay'], kind: 'sql', back: { kind: 'data', label: 'not credited' }, delay: 1.1, every: 9 },
+    { path: ['api', 'llm'], kind: 'data', label: 'result', delay: 3.2, every: 9 },
+    { path: ['llm', 'api'], kind: 'event', label: 'create_ticket', delay: 4.4, every: 9 },
+    { path: ['api', 'tix'], kind: 'job', label: 'T-81', delay: 5.6, every: 9 },
+    { path: ['api', 'asha'], kind: 'ok', label: 'ticket T-81', delay: 7, every: 9 },
+  ];
+
+  BK.lesson({
+    id: 'tool-calling-agents',
+    summary: 'The model only asks for a tool; your backend runs it. An agent repeats that in a guarded loop, and MCP is the standard plug between AI apps and tools.',
+    minutes: 10,
+    pronounce: { get_transaction: 'get transaction', create_ticket: 'create ticket', issue_refund: 'issue refund', tool_use: 'tool use', tool_result: 'tool result', ReAct: 'react', UPI: 'U P I', 'JSON-RPC': 'Jason R P C' },
+    goals: [
+      { text: 'What tool calling is: the model asks, your code runs', step: 1 },
+      { text: 'The tool call and tool result round trip', step: 2 },
+      { text: 'An agent is that loop (ReAct)', step: 3 },
+      { text: 'Guarding an agent: steps, budgets, approval', step: 4 },
+      { text: 'Workflow or agent: when not to use an agent', step: 5 },
+      { text: 'MCP: host, client, server; tools, resources, prompts', step: 6 },
+    ],
+    steps: [
+      {
+        short: 'The model asks', kind: 'concept', title: 'Tool calling: the model asks, your code acts',
+        body: [
+          'An LLM cannot read your database or open a ticket. With **tool calling**, you send it a list of tools: a name, a description and a JSON schema for the inputs. If a tool would help, the model replies with a **tool call**: the tool name and the arguments.',
+          'It never runs anything itself. Your backend runs the real function, like `get_transaction` for Asha\'s dispute, and sends the result back. Tool definitions count as input tokens on every call.',
+        ],
+        blocks: [{ type: 'code', lang: 'json', lines: [
+          '{"name": "get_transaction",',
+          ' "description": "Look up a UPI txn",',
+          ' "input_schema": {',
+          '   "type": "object",',
+          '   "properties": {',
+          '     "txn_id": {"type": "string"}},',
+          '   "required": ["txn_id"]}}'], caption: 'Anthropic\'s field names; OpenAI calls the schema `parameters`. JSON schemas: lesson 45.' }],
+        scene: { ents: { ...BASE,
+            tools: { type: 'card', pos: [-215, -120], title: 'tools sent with the request', icon: 'list', color: 'purple', lines: ['get_transaction(txn_id)', 'create_ticket(txn_id, reason)'] },
+            tg1: { type: 'tag', of: 'llm', text: 'asks, never runs', dy: -30, tone: 'accent' } },
+          links: LINKS,
+          flows: [{ path: ['asha', 'api'], kind: 'req', label: 'not credited!', every: 7 },
+            { path: ['api', 'llm'], kind: 'req', label: 'msg + tools', delay: 1, every: 7 },
+            { path: ['llm', 'api'], kind: 'event', label: 'get_transaction', delay: 2.6, every: 7 },
+            { path: ['api', 'pay'], kind: 'sql', label: 'SELECT', back: { kind: 'data', label: 'row' }, delay: 3.9, every: 7 }] },
+      },
+      {
+        short: 'Round trip', kind: 'how', title: 'One tool call, start to finish',
+        body: [
+          'The response says the model stopped to use a tool, and carries the call: an id, the tool name and the arguments. Your backend validates the arguments, runs the tool, and sends a **tool result** with the same id. The model then answers from that result.',
+          'If the tool fails, still send a result, marked as an error with a clear message, so the model can retry or explain. Providers name the fields differently; the flow is the same.',
+        ],
+        blocks: [{ type: 'pre', text: 'Anthropic\n  asks:  tool_use {id, name, input}\n  reply: tool_result {tool_use_id,\n         content, is_error}\nOpenAI\n  asks:  function_call {call_id,\n         name, arguments}\n  reply: function_call_output\n         {call_id, output}' }],
+        scene: { ents: { tools: null, tg1: null,
+            call: { type: 'card', pos: [40, 60], title: 'tool call (from model)', icon: 'code', color: 'purple', lines: ['name: get_transaction', 'input: {"txn_id": "UPI4821"}'] },
+            res: { type: 'card', pos: [40, 175], title: 'tool result (your code)', icon: 'db', color: 'teal', lines: ['{"status": "debited",', ' "credited_to_shop": false}'] } },
+          flows: [{ path: ['api', 'llm'], kind: 'req', label: 'msg + tools', every: 7.5 },
+            { path: ['llm', 'api'], kind: 'event', label: 'tool call', delay: 1.2, every: 7.5 },
+            { path: ['api', 'pay'], kind: 'sql', back: { kind: 'data', label: 'row' }, delay: 2.4, every: 7.5 },
+            { path: ['api', 'llm'], kind: 'data', label: 'tool result', delay: 4.4, every: 7.5 },
+            { path: ['llm', 'api'], kind: 'ok', label: 'answer', delay: 5.8, every: 7.5 }] },
+      },
+      {
+        short: 'Agent loop', kind: 'how', title: 'An agent is that call in a loop',
+        body: [
+          'An **agent** repeats the round trip until the job is done: the model thinks, calls a tool, reads the result, and decides the next step. This think, act, observe pattern is called **ReAct**.',
+          'For Asha, the agent calls `get_transaction`, sees the money left her account but never reached the shop, calls `create_ticket`, and replies with the ticket number. Your code simply loops while the model keeps asking for tools.',
+        ],
+        blocks: [{ type: 'code', lang: 'python', lines: [
+          'for step in range(MAX_STEPS):',
+          '    reply = llm(msgs, tools)',
+          '    msgs.append(reply)',
+          '    if not reply.tool_calls:',
+          '        return reply.text',
+          '    for call in reply.tool_calls:',
+          '        msgs.append(run_tool(call))',
+          'raise TooManySteps()'], caption: 'Pseudo-code. The message list is short-term memory; facts saved to a database are long-term memory.' }],
+        scene: { ents: { call: null, res: null, api: { badge: 'loop' },
+            tg2: { type: 'tag', of: 'llm', text: 'think → act → observe', dy: -30, tone: 'accent' } },
+          links: { l2: { anim: true } },
+          flows: LOOP_FLOWS },
+      },
+      {
+        short: 'Guard the loop', kind: 'problem', title: 'Keep the agent on a leash',
+        body: [
+          'An agent can loop forever, burn tokens, pass bad arguments, or do something it should not. So the loop has hard limits: a maximum number of steps, timeouts, a token and cost budget, and a check for the same call repeated.',
+          'Validate every argument before a tool runs. Give tools the least permission they need, and make them safe to repeat. Anything irreversible, like issuing a refund, waits for **human approval**. Tool results are untrusted input: lesson 50 covers prompt injection.',
+        ],
+        blocks: [{ type: 'table', head: ['Risk', 'Guard'], rows: [['loops forever', 'max steps, repeat check'], ['runaway cost', 'token budget, timeouts'], ['bad arguments', 'schema validation, strict mode'], ['irreversible action', 'human approval'], ['too much power', 'least-privilege tools']] }],
+        scene: { ents: { tg2: null,
+            steps: { type: 'meter', pos: [-250, -150], value: 0.6, w: 140, top: 'steps: 3 of max 5', color: 'yellow' },
+            budget: { type: 'meter', pos: [-250, -95], value: 0.7, w: 140, top: 'cost budget: 70% used', color: 'green' },
+            gate: { type: 'box', pos: [130, 140], size: [30, 84, 52], color: 'yellow', icon: 'lock', label: 'Human approval', state: 'hl' },
+            refund: { type: 'box', pos: [262, 140], size: [56, 56, 30], color: 'red', icon: 'coin', label: 'issue_refund' } },
+          links: { l2: { anim: false }, g1: { from: 'api', to: 'gate' }, g2: { from: 'gate', to: 'refund', dashed: true } },
+          flows: [{ path: ['llm', 'api'], kind: 'event', label: 'issue_refund', every: 7 },
+            { path: ['api', 'gate'], kind: 'auth', label: 'waits for OK', drop: true, delay: 1.4, every: 7 },
+            { path: ['llm', 'api'], kind: 'fail', label: 'same call again', drop: true, delay: 3.8, every: 7 }] },
+      },
+      {
+        short: 'Workflow or agent', kind: 'compare', title: 'Workflow or agent? Start simple',
+        body: [
+          'In a **workflow**, your code fixes the steps and the LLM fills in parts: classify the complaint, fetch the transaction, write the reply. In an **agent**, the model chooses the steps itself.',
+          'Agents handle open-ended tasks, but they are slower, costlier and harder to test, and their mistakes compound. Start with one LLM call, move to a workflow, and use an agent only when the steps cannot be known in advance. Several cooperating agents add even more cost: use them only for truly separate tasks.',
+        ],
+        blocks: [{ type: 'compare', left: { title: 'Workflow', items: ['steps fixed in code', 'predictable, cheap, testable', 'classify → fetch → reply'] }, right: { title: 'Agent', items: ['model picks the steps', 'flexible for open tasks', 'slower, costlier, needs guards'] } }],
+        scene: { reset: true, ents: {
+            wT: { type: 'note', pos: [-60, -188], text: 'Workflow: your code fixes the steps', tone: 'info' },
+            w1: { type: 'box', pos: [-260, -110], size: [56, 56, 30], color: 'purple', icon: 'filter', label: 'Classify' },
+            w2: { type: 'box', pos: [-130, -110], size: [56, 56, 30], color: 'blue', icon: 'db', label: 'Get txn' },
+            w3: { type: 'box', pos: [0, -110], size: [56, 56, 30], color: 'yellow', icon: 'tag', label: 'Open ticket' },
+            w4: { type: 'box', pos: [130, -110], size: [56, 56, 30], color: 'green', icon: 'mail', label: 'Reply' },
+            aT: { type: 'note', pos: [-60, -22], text: 'Agent: the model picks the steps', tone: 'accent' },
+            allm: { type: 'chip', pos: [-210, 110], top: 'LLM', label: 'Agent' },
+            apay: { type: 'db', pos: [-40, 62], r: 28, h: 44, label: 'get_transaction' },
+            adocs: { type: 'stack', pos: [90, 130], n: 3, color: 'white', label: 'search_docs' },
+            atix: { type: 'box', pos: [220, 90], size: [50, 50, 28], color: 'yellow', icon: 'tag', label: 'create_ticket' } },
+          links: { w12: { from: 'w1', to: 'w2' }, w23: { from: 'w2', to: 'w3' }, w34: { from: 'w3', to: 'w4' },
+            a1: { from: 'allm', to: 'apay', dashed: true }, a2: { from: 'allm', to: 'adocs', dashed: true }, a3: { from: 'allm', to: 'atix', dashed: true } },
+          flows: [{ path: ['w1', 'w2', 'w3', 'w4'], kind: 'job', label: 'complaint', every: 6.5 },
+            { path: ['allm', 'apay'], kind: 'event', back: { kind: 'data' }, delay: 0.6, every: 6.5 },
+            { path: ['allm', 'adocs'], kind: 'event', back: { kind: 'data' }, delay: 2.4, every: 6.5 },
+            { path: ['allm', 'atix'], kind: 'event', back: { kind: 'ok' }, delay: 4.2, every: 6.5 }] },
+      },
+      {
+        short: 'MCP', kind: 'concept', title: 'MCP: one standard plug for tools',
+        body: [
+          'The **Model Context Protocol** (MCP) is an open standard for connecting AI apps to tools and data: a USB-C port for AI apps. The **host**, your AI app, creates one **MCP client** per **MCP server**. A server offers **tools**, **resources** (data) and **prompts** (templates).',
+          'Messages are JSON-RPC, over standard input and output for local servers or HTTP for remote ones. The host lists the tools, gives them to the model and runs the calls it makes. Function calling is how the model asks; MCP is how your app reaches the tool.',
+        ],
+        blocks: [{ type: 'table', head: ['Primitive', 'What it is'], rows: [['tools', 'functions to run: `tools/call`'], ['resources', 'data to read: `resources/read`'], ['prompts', 'templates: `prompts/get`']], caption: 'Each also has a `*/list` method for discovery.' }],
+        scene: { reset: true, ents: {
+            host: { type: 'zone', pos: [-150, 30], size: [240, 200], label: 'AI app = MCP host' },
+            hllm: { type: 'chip', pos: [-200, 50], size: [50, 50], top: 'LLM', label: 'Model' },
+            c1: { type: 'box', pos: [-120, -20], size: [40, 40, 24], color: 'purple', icon: 'plug', label: 'client 1' },
+            c2: { type: 'box', pos: [-60, 60], size: [40, 40, 24], color: 'purple', icon: 'plug', label: 'client 2' },
+            s1: { type: 'server', pos: [150, -90], units: 2, label: 'Payments server', sub: 'local · stdio' },
+            s2: { type: 'server', pos: [200, 110], units: 2, label: 'Tickets server', sub: 'remote · HTTP' },
+            tg3: { type: 'tag', of: 's1', text: 'tools · resources · prompts', dy: -30, tone: 'accent' } },
+          links: { m1: { from: 'c1', to: 's1', label: 'JSON-RPC' }, m2: { from: 'c2', to: 's2' } },
+          flows: [{ path: ['c1', 's1'], kind: 'req', label: 'tools/list', back: { kind: 'res', label: 'tools' }, every: 7 },
+            { path: ['hllm', 'c2'], kind: 'event', label: 'tool call', delay: 2.6, every: 7 },
+            { path: ['c2', 's2'], kind: 'req', label: 'tools/call', back: { kind: 'ok', label: 'result' }, delay: 3.4, every: 7 }] },
+      },
+      {
+        short: 'Interview', kind: 'interview', title: 'Say it in the interview',
+        body: ['First they check that you know the model never runs the tool. Then the loop, its guards, and when not to use an agent.'],
+        blocks: [
+          { type: 'say', title: 'Interview definition', text: 'Tool calling lets an LLM request a function call with structured arguments, which the application executes and returns. An agent runs that in a loop, letting the model choose the next step until the task is done.' },
+          { type: 'say', title: '30-second answer', text: 'I define tools with a name, description and JSON schema. The model replies with a tool call; my backend validates the arguments, runs the function and returns a tool result, and the model answers from it. An agent repeats this loop with guards: max steps, timeouts, a cost budget, least-privilege tools and human approval for irreversible actions. If the steps are known, I use a fixed workflow instead. MCP standardizes how apps connect to tool servers.' },
+          { type: 'qa', items: [
+            { q: 'Does the LLM execute the function?', a: 'No. It returns the tool name and arguments; your code runs the function and sends the result back.' },
+            { q: 'How do you stop an agent from looping forever?', a: 'Cap the steps, set timeouts and a token or cost budget, detect repeated identical calls, and stop with a clear message.' },
+            { q: 'MCP vs function calling?', a: 'Function calling is how the model asks for a tool. MCP is how the app discovers and calls tools on servers; a tool built once works in any MCP host.' }] },
+        ],
+        scene: { reset: true, ents: { ...BASE, api: { ...BASE.api, badge: 'loop' } }, links: { ...LINKS, l2: { from: 'api', to: 'llm', anim: true } }, flows: LOOP_FLOWS },
+      },
+      {
+        short: 'Recap', kind: 'recap', title: 'Recap',
+        body: ['Tools turn a text model into something that can act, and your backend stays in charge of every action.'],
+        blocks: [{ type: 'checklist', items: [
+          'The model only asks for a tool (name + JSON arguments); your code runs it and returns the result.',
+          'Send one result per call, errors included; tool definitions cost input tokens.',
+          'An agent is that round trip in a loop (ReAct) until a final answer.',
+          'Guards: max steps, timeouts, budget, validation, least privilege, human approval.',
+          'Prefer a workflow when steps are known. MCP: host, one client per server; tools, resources, prompts.'] }],
+        scene: { ents: { api: { state: 'hl' } }, flows: LOOP_FLOWS },
+      },
+    ],
+  });
+})();

@@ -68,7 +68,7 @@ const COURSE = {
       { n: 46, id: 'embeddings-vector-search', title: 'Embeddings and Vector Search', priority: 'must', ready: true, q: 19, keys: 'embedding vector database cosine similarity ann hnsw semantic search' },
       { n: 47, id: 'rag-pipeline', title: 'RAG End to End', priority: 'must', ready: true, q: 18, keys: 'retrieval augmented generation chunking retrieval rerank citations' },
       { n: 48, id: 'hallucination-evaluation', title: 'Hallucinations and Evaluating LLM Apps', priority: 'must', ready: true, q: 20, keys: 'hallucination evaluation eval set llm as judge faithfulness recall' },
-      { n: 49, id: 'tool-calling-agents', title: 'Tool Calling, Agents and MCP', priority: 'must', keys: 'function calling tool use agent loop mcp model context protocol' },
+      { n: 49, id: 'tool-calling-agents', title: 'Tool Calling, Agents and MCP', priority: 'must', ready: true, q: 23, keys: 'function calling tool use agent loop mcp model context protocol' },
       { n: 50, id: 'guardrails-prompt-injection', title: 'Guardrails and Prompt Injection', priority: 'must', keys: 'guardrails prompt injection jailbreak pii moderation least privilege' },
       { n: 51, id: 'rag-finetuning-serving', title: 'Prompting vs RAG vs Fine-Tuning, and Serving Models', priority: 'must', keys: 'fine tuning lora rag vs fine tuning model serving inference gpu batch online' },
     ]},
