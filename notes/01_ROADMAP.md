@@ -12,7 +12,7 @@ Built from 5 research reports (Dec 2026) in `notes/research/`: 107 interview-que
 
 ## Lessons
 
-Status on 2026-12-30: 33 live, 0 built and waiting for review, 18 not started.
+Status on 2026-12-30: 34 live, 0 built and waiting for review, 17 not started.
 
 | # | Lesson | Priority | Research | Notes | Status |
 |---|---|---|---|---|---|
@@ -43,7 +43,7 @@ Status on 2026-12-30: 33 live, 0 built and waiting for review, 18 not started.
 | **4** | **Async & Distributed Systems** | | | | |
 | 22 | Message Queues and Background Workers | must | R3 L7 + R1 L9 (202) | | ✅ Live (22 questions) |
 | 23 | At-Least-Once Delivery, Idempotent Consumers and DLQs | imp | R3 L8 | | ✅ Live (22 questions) |
-| 24 | Monolith vs Microservices, API Gateway and Service Discovery | must | R3 L9 + L10 | | ⬜ Not started |
+| 24 | Monolith vs Microservices, API Gateway and Service Discovery | must | R3 L9 + L10 | | ✅ Live (23 questions) |
 | 25 | When Calls Fail: Timeouts, Retries and Circuit Breakers | must | R2 L8 | | ⬜ Not started |
 | 26 | Rate Limiting (and Designing a Rate Limiter) | must | R2 L7 + R3 L12 | | ⬜ Not started |
 | 27 | Design Walk-Through: a URL Shortener | must | R3 L11 | | ⬜ Not started |
