@@ -84,7 +84,7 @@ tools/test-lesson.mjs            CDP_PORT=<port> node tools/test-lesson.mjs <id>
 
 ### 6.2 Blocks (shown in the step card)
 `callout {tone: insight|tip|warning|interview|mistake|real|note, title?, text}` · `table {head, rows, caption?}` · `code {lang: python|js|sql|http|bash|json, lines, caption?}` · `checklist {items}` · `steps {items}` (numbered) · `compare {left:{title, items}, right:{title, items}}` · `formula {text, note?}` · `number {value, text}` · `say {title?, text}` · `qa {items:[{q, a}]}` · `layers {items:[{title, sub?, hl?}]}` (stacked bars) · `flow {items:[...], hl:[indexes]}` (boxes with arrows) · `pre {text}`.
-Keep code to ≤ 8 lines. Prefer FastAPI / Python for backend code, SQL where natural, `http` for raw requests.
+Keep code to ≤ 8 lines and **≤ 38 characters per line** (the step card is narrow; longer lines scroll sideways). Prefer FastAPI / Python for backend code, SQL where natural, `http` for raw requests. Show code the way it is written in real projects.
 
 ---
 
@@ -122,7 +122,7 @@ Common props: `pos` | `at`, `on`, `z`, `label` (caption pill under it), `sub` (2
 | `stack` | stack of files / batches / pages / chunks | `n`, `size: [w, d]`, `top` |
 | `laptop`, `phone` | client devices | `top` (text on the laptop screen), `icon` |
 | `user` | a person | (use `label` for the name) |
-| `card` | upright card: request, response, JSON, token, prompt, log line, table rows | `title`, `icon`, `lines: [...]` (mono; ≤ 34 chars each, ≤ 6 lines), `mono: false`, `paper: true`, `w` |
+| `card` | upright card: request, response, JSON, token, prompt, log line, table rows | `title`, `icon`, `lines: [...]` (mono; ≤ 34 chars each, ≤ 6 lines; spaces are kept, so columns can be aligned), `mono: false`, `paper: true`, `w` |
 | `cloud` | the internet / a third-party service | `top`, `w` |
 | `meter` | flat bar with a fill level 0–1 (tokens in a bucket, CPU, budget) | `value`, `top`, `w` |
 | `note` | free text on the stage (caption, formula, big number) | `text` (string or lines), `size: 'big'|'small'`, `tone: good|bad|accent|muted|info`, `align` |
@@ -172,6 +172,10 @@ BK.bank('<id>', {
 - **15–25 questions**, most asked first. Section A = the questions from your report's ranked table that this lesson answers (tag `verified`, `src` = the source names/numbers from the report). Then concepts, scenarios (real situations), MCQ/true-false (common misconceptions).
 - Answers: 1–4 sentences, interview-ready. `step` = the step that explains it. `ans` for mcq is the 0-based index.
 - No padding: if the research has only 5 real questions for this topic, Section A has 5.
+
+## 9a. Research first (every lesson, from 2026-12-30)
+
+Before building a lesson: re-read its section in your report, then open fresh sources (at least 6: the question lists that cover it, plus official docs and practical guides) to confirm the most-asked questions, verify every fact you will state, and collect how it is done in real projects. Write `notes/research/lessons/NN-<id>.md`: sources opened, ranked questions with counts, facts with their source, practical notes, what to skip. The course is for **industry interviews and real project-building knowledge**.
 
 ## 10. Test before you hand over
 
